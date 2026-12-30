@@ -17,7 +17,7 @@ export default function DivisionPage({ division }: { division: Division }) {
         title={page.title}
         intro={page.intro}
         status={copy.preparing}
-        scene={division}
+        visual={division}
       />
       <section className="paper">
         <ItemList items={page.items} />

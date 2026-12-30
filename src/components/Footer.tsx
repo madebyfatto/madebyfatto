@@ -1,6 +1,7 @@
 import { email, instagramUrl } from "../contact"
 import { navRoutes, routeLabel } from "../router"
 import { useSite } from "../site"
+import Logo from "./Logo"
 import RouteLink from "./RouteLink"
 
 export default function Footer({ onCookies }: { onCookies: () => void }) {
@@ -22,6 +23,7 @@ export default function Footer({ onCookies }: { onCookies: () => void }) {
           <button type="button" onClick={onCookies}>{copy.consent.settings}</button>
         </div>
       </div>
+      <Logo className="footer-logo" />
     </footer>
   )
 }

@@ -3,7 +3,6 @@ import { trackAnalyticsEvent } from "../analytics"
 import type { ProductId } from "../content"
 import { useSite } from "../site"
 import RouteLink from "./RouteLink"
-import Scene from "./Scene"
 
 /** `full` adds the longer explanation used on the Apps page. */
 export default function ProductTile({ id, full = false }: { id: ProductId; full?: boolean }) {
@@ -16,7 +15,7 @@ export default function ProductTile({ id, full = false }: { id: ProductId; full?
         {id === "alvi" ? (
           <img className="wordmark-image" src={alviLogo} alt="Alvi" width="745" height="334" />
         ) : (
-          <p className="wordmark">{product.name.toLowerCase()}</p>
+          <p className="tile-name">{product.name}</p>
         )}
         <h2 id={`${id}-title`}>{product.tagline}</h2>
         <p className="tile-text">{product.description}</p>
@@ -34,7 +33,11 @@ export default function ProductTile({ id, full = false }: { id: ProductId; full?
           </RouteLink>
         )}
       </div>
-      <Scene name={id} />
+      {id === "alvi" ? (
+        <div className="alvi-dots" aria-hidden="true"><i /><i /></div>
+      ) : (
+        <p className="tile-wordmark" aria-hidden="true">{product.name.toLowerCase()}{id === "zazlo" ? "." : ""}</p>
+      )}
     </section>
   )
 }

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react"
-import fattoLogo from "../assets/fatto-logo.png"
 import { locales, type Locale } from "../content"
 import { navRoutes, routeLabel } from "../router"
 import { useSite } from "../site"
+import Logo from "./Logo"
 import RouteLink from "./RouteLink"
 
 export default function Header({ onLocale }: { onLocale: (locale: Locale) => void }) {
@@ -75,7 +75,7 @@ export default function Header({ onLocale }: { onLocale: (locale: Locale) => voi
     <header className="header">
       <div className="header-inner">
         <RouteLink className="logo" to="home" aria-label={copy.home} onClick={() => setMenuOpen(false)}>
-          <img src={fattoLogo} alt="" width="790" height="237" />
+          <Logo />
         </RouteLink>
 
         <nav className="nav" aria-label={copy.nav}>{links}</nav>
