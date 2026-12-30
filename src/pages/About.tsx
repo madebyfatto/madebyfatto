@@ -62,7 +62,7 @@ export default function About() {
             <span className="front-copy"><strong>Fatto Apps</strong><span>{copy.pages.apps.title}</span></span>
           </RouteLink>
           {divisions.map((division) => (
-            <RouteLink key={division} className={`front surface area-${division}`} to={division}>
+            <RouteLink key={division} className={`front surface area-${division} ${division === "web" ? "web-night" : ""}`} to={division}>
               <AreaTexture name={division} />
               <span className="front-copy"><strong>Fatto {routeLabel(division, copy.aboutLabel)}</strong><span>{copy.pages[division].title}</span></span>
             </RouteLink>

@@ -2,7 +2,7 @@ import type { Division } from "../content"
 import { useDemo } from "../demos/shared"
 import { useSite } from "../site"
 import Icon from "./Icon"
-import SiteLook, { looks } from "./SiteLook"
+import SiteLook from "./SiteLook"
 
 /** One small piece of interface per area, shown on the Home. */
 export default function Visual({ name }: { name: Division }) {
@@ -12,7 +12,7 @@ export default function Visual({ name }: { name: Division }) {
   if (name === "web") {
     return (
       <span className="visual visual-web" aria-hidden="true">
-        {looks.map((look) => <span className="browser" key={look}><SiteLook look={look} /></span>)}
+        {(["color", "night"] as const).map((look) => <span className="browser" key={look}><SiteLook look={look} /></span>)}
       </span>
     )
   }

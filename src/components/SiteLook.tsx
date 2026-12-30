@@ -1,7 +1,7 @@
 import { useSite } from "../site"
 import Logo from "./Logo"
 
-export const looks = ["editorial", "night", "color"] as const
+export const looks = ["night", "editorial", "color"] as const
 export type Look = (typeof looks)[number]
 
 /** One page of the Fatto, in three art directions. The words are the same, everything else changes. */

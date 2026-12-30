@@ -62,8 +62,8 @@ export default function LabsDemo() {
         const rows = Math.floor(height / gap)
         if (study === 2 && !pointer && !still && (!waves.length || now - waves[waves.length - 1].start > 2600)) waves.push({ ...idle, start: now })
         while (waves.length && now - waves[0].start > 3200) waves.shift()
-        context.strokeStyle = context.fillStyle = "#5426d4"
-        context.lineWidth = 2
+        context.strokeStyle = context.fillStyle = "#fff"
+        context.lineWidth = 2.6
         context.lineCap = "round"
 
         for (let row = 0; row < rows; row++) {
@@ -73,8 +73,8 @@ export default function LabsDemo() {
             if (study === 0) {
               const angle = Math.atan2(smooth.y - py, smooth.x - px)
               const near = Math.exp(-((Math.hypot(smooth.x - px, smooth.y - py) / (width * 0.26)) ** 2))
-              const half = gap * (0.16 + near * 0.22)
-              context.globalAlpha = 0.22 + near * 0.78
+              const half = gap * (0.14 + near * 0.34)
+              context.globalAlpha = 0.34 + near * 0.66
               context.beginPath()
               context.moveTo(px - Math.cos(angle) * half, py - Math.sin(angle) * half)
               context.lineTo(px + Math.cos(angle) * half, py + Math.sin(angle) * half)
@@ -86,9 +86,9 @@ export default function LabsDemo() {
                 return sum + Math.exp(-((ring / (gap * 1.7)) ** 2)) * (1 - age)
               }, 0)
               const strength = Math.min(1, lift)
-              context.globalAlpha = 0.2 + strength * 0.8
+              context.globalAlpha = 0.34 + strength * 0.66
               context.beginPath()
-              context.arc(px, py, 2 + strength * gap * 0.34, 0, Math.PI * 2)
+              context.arc(px, py, 1.8 + strength * gap * 0.38, 0, Math.PI * 2)
               context.fill()
             }
           }

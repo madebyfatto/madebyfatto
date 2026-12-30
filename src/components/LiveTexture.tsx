@@ -18,32 +18,17 @@ const materials = {
     vec3 calm = mix(vec3(1.0, 0.80, 0.55), vec3(1.0, 0.64, 0.34), smoothstep(0.2, 0.8, field));
     calm = mix(calm, vec3(1.0, 0.95, 0.86), line * (0.3 + 0.6 * pow(run, 3.0)));
     color = mix(calm, color, quiet);`,
-  // Apps: a wall of app icons, where some light up in the colors of the products.
-  apps: `
-    float pitch = clamp(size.x / 8.0, 58.0, 88.0);
-    float unit = pitch / 88.0;
-    vec2 at = uv * size + vec2(time * 5.0, time * 2.2);
-    vec2 cell = floor(at / pitch);
-    at.y += mod(cell.x, 2.0) * pitch * 0.5;
-    cell = floor(at / pitch);
-    vec2 inside = (fract(at / pitch) - 0.5) * pitch;
-    float chance = hash(cell);
-    vec2 d = abs(inside) - vec2(19.0 * unit);
-    float shape = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - 17.0 * unit;
-    float fill = 1.0 - smoothstep(-0.7, 0.7, shape);
-    float line = 1.0 - smoothstep(0.3, 1.3, abs(shape + 0.7));
-    float lit = smoothstep(0.28, 0.72, sin(time * (0.22 + 0.2 * chance) + chance * 70.0));
-    float pick = hash(cell + 31.0);
-    float slope = clamp((inside.x - inside.y) / 72.0 / unit + 0.5, 0.0, 1.0);
-    vec3 tint = pick < 0.34 ? mix(vec3(1.0, 0.05, 0.19), vec3(1.0, 0.42, 0.58), slope)
-      : pick < 0.56 ? vec3(0.03, 0.24, 0.17)
-      : pick < 0.74 ? vec3(0.80, 0.97, 0.29)
-      : mix(vec3(1.0, 0.69, 0.32), mix(vec3(1.0, 0.25, 0.44), vec3(0.72, 0.44, 1.0), smoothstep(0.5, 1.0, slope)), smoothstep(0.0, 0.55, slope));
-    float top = smoothstep(46.0, clamp(size.x * 0.1, 70.0, 130.0), uv.y * size.y);
-    float open = smoothstep(0.0, clamp(size.x * 0.14, 44.0, 190.0), away) * (1.0 - smoothstep(0.58, 1.0, uv.y)) * top;
-    vec3 color = mix(vec3(0.988), vec3(0.945, 0.943, 0.955), fill * mix(0.35, 1.0, open) * top * (1.0 - smoothstep(0.7, 1.0, uv.y)));
-    color = mix(color, vec3(0.88, 0.875, 0.90), line * open * (1.0 - lit));
-    color = mix(color, tint, fill * lit * open);`,
+  // Labs: colors that mix slowly, with no drawing, so only the experiment stands out.
+  labs: `
+    vec2 p = vec2(uv.x * ratio, uv.y);
+    p += 0.16 * vec2(sin(p.y * 2.3 + time * 0.23), sin(p.x * 1.7 - time * 0.19));
+    float side = clamp(uv.x + 0.22 * sin(p.y * 2.0 - time * 0.17), 0.0, 1.0);
+    vec3 color = mix(vec3(0.60, 0.04, 0.40), vec3(0.36, 0.10, 0.86), smoothstep(0.05, 0.95, side));
+    float glow = 0.5 + 0.5 * sin(p.x * 1.5 - p.y * 1.9 + time * 0.21);
+    color = mix(color, vec3(0.93, 0.13, 0.45), smoothstep(0.45, 1.0, glow) * mix(0.35, 0.75, quiet));
+    float deep = 0.5 + 0.5 * sin(p.x * 1.1 + p.y * 2.2 - time * 0.16 + 2.0);
+    color = mix(color, vec3(0.22, 0.10, 0.72), smoothstep(0.55, 1.0, deep) * 0.7);
+    color += (hash(gl_FragCoord.xy) - 0.5) / 140.0;`,
 }
 
 const vertex = `#version 300 es
@@ -58,7 +43,6 @@ uniform float time;
 uniform float density;
 uniform float beside;
 uniform float start;
-uniform vec4 box;
 out vec4 result;
 float hash(vec2 cell) { return fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453); }
 void main() {
@@ -67,8 +51,6 @@ void main() {
   float ratio = size.x / size.y;
   float scale = size.y / 520.0;
   float quiet = mix(smoothstep(start, start + 0.24, uv.y), smoothstep(start, start + 0.16, uv.x), beside);
-  // How far this point is from the text, in pixels.
-  float away = length(max(abs(uv - box.xy) - box.zw, 0.0) * size);
   ${material}
   result = vec4(color, 1.0);
 }`
@@ -98,7 +80,7 @@ export default function LiveTexture({ name }: { name: keyof typeof materials }) 
     gl.enableVertexAttribArray(gl.getAttribLocation(program, "corner"))
     gl.vertexAttribPointer(gl.getAttribLocation(program, "corner"), 2, gl.FLOAT, false, 0, 0)
     const uniform = (key: string) => gl.getUniformLocation(program, key)
-    const places = { size: uniform("size"), pointer: uniform("pointer"), time: uniform("time"), density: uniform("density"), beside: uniform("beside"), start: uniform("start"), box: uniform("box") }
+    const places = { size: uniform("size"), pointer: uniform("pointer"), time: uniform("time"), density: uniform("density"), beside: uniform("beside"), start: uniform("start") }
 
     const still = reducedMotion()
     // Where the light rests while there is no cursor.
@@ -138,7 +120,6 @@ export default function LiveTexture({ name }: { name: keyof typeof materials }) 
         top: Math.min(...parts.map((part) => part.top)),
         bottom: Math.max(...parts.map((part) => part.bottom)),
       }
-      gl.uniform4f(places.box, ((text.left + text.right) / 2 - bounds.left) / bounds.width, ((text.top + text.bottom) / 2 - bounds.top) / bounds.height, (text.right - text.left) / 2 / bounds.width, (text.bottom - text.top) / 2 / bounds.height)
       gl.uniform1f(places.beside, beside ? 1 : 0)
       gl.uniform1f(places.start, beside ? (text.right - bounds.left) / bounds.width - 0.03 : (text.bottom - bounds.top) / bounds.height)
       draw(performance.now())

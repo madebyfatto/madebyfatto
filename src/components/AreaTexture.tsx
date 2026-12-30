@@ -8,6 +8,5 @@ import WebBackdrop from "./WebBackdrop"
 export default function AreaTexture({ name, look = 0 }: { name: Division; look?: number }) {
   if (name === "tools") return <CodeTexture />
   if (name === "web") return <WebBackdrop look={looks[look]} />
-  if (name === "labs") return <span className="labs-dots" aria-hidden="true" />
   return <LiveTexture name={name} />
 }
