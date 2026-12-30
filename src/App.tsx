@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import alviLogo from "./assets/alvi-logo-negative.png"
 import alviMark from "./assets/alvi-mark.png"
 import fattoLogo from "./assets/fatto-logo.png"
+import { getRoute, HeroStudio, HomeAbout, routeHref, routeLabel, routes, StudioPage, studioLabel, ZazloFeature } from "./StudioPages"
 
 type AnalyticsConsent = "granted" | "denied"
 type Gtag = (...args: unknown[]) => void
@@ -164,80 +165,45 @@ const localeLabels: Record<SiteLocale, { short: string; name: string }> = {
 
 const content = {
   "pt-BR": {
-    navigation: { products: "Produtos", vision: "Visão", openMenu: "Abrir menu", closeMenu: "Fechar menu" },
+    navigation: { openMenu: "Abrir menu", closeMenu: "Fechar menu" },
     hero: { future: "O futuro não se prevê.", built: "Se constrói.", support: "Tecnologia para transformar intenção em progresso." },
-    products: { title: "Produtos", support: "O que estamos construindo.", status: "Em construção", plan: "Planeje.", adjust: "Ajuste.", continue: "Continue.", description: "Finanças que acompanham a vida real.", cta: "Conheça a Alvi" },
-    beliefs: [
-      { title: "Autonomia.", text: "Criamos para que cada pessoa tenha mais clareza e liberdade para escolher e agir." },
-      { title: "Constância.", text: "Acreditamos no progresso que acontece aos poucos e permanece." },
-      { title: "Longo prazo.", text: "Construímos soluções que continuam úteis depois que a novidade passa." },
-      { title: "Impacto real.", text: "Simplificamos o cotidiano para abrir espaço para o que importa." },
-    ],
-    vision: { title: "No que acreditamos", support: "O que sustenta cada produto." },
+    products: { title: "Produtos", support: "O que estamos construindo.", status: "Em desenvolvimento", plan: "Planeje.", adjust: "Ajuste.", continue: "Continue.", description: "Finanças que acompanham a vida real.", cta: "Conheça a Alvi" },
     footer: "Tecnologia para o que vem depois.",
     consent: {
       settings: "Preferências de cookies", dialog: "Preferências de cookies", preferencesIntro: "Escolha quais cookies deseja permitir. Os necessários ficam sempre ativos para que o site funcione.", requiredTitle: "Cookies necessários", requiredDescription: "Sessão, segurança e suas preferências. Sempre ativos.", analyticsTitle: "Cookies de análise", analyticsDescription: "Ajudam a entender como o site é utilizado.", back: "Voltar", save: "Salvar preferências", message: "Usamos cookies necessários para o site funcionar e, se você permitir, cookies de análise para entender como ele é utilizado e melhorar sua experiência. Você pode mudar sua escolha quando quiser.", customize: "Personalizar", reject: "Rejeitar não necessários", accept: "Aceitar todos",
     },
   },
   "en-US": {
-    navigation: { products: "Products", vision: "Vision", openMenu: "Open menu", closeMenu: "Close menu" },
+    navigation: { openMenu: "Open menu", closeMenu: "Close menu" },
     hero: { future: "The future isn’t predictable.", built: "It’s built.", support: "Technology that turns intention into progress." },
-    products: { title: "Products", support: "What we’re building.", status: "In the works", plan: "Plan.", adjust: "Adjust.", continue: "Continue.", description: "Finances that keep up with real life.", cta: "Meet Alvi" },
-    beliefs: [
-      { title: "Autonomy.", text: "We build for greater clarity and freedom to choose and act." },
-      { title: "Consistency.", text: "We believe in progress that happens gradually and endures." },
-      { title: "Long term.", text: "We build solutions that remain useful after the novelty wears off." },
-      { title: "Real impact.", text: "We simplify everyday life to make room for what matters." },
-    ],
-    vision: { title: "What we believe", support: "What sustains every product." },
+    products: { title: "Products", support: "What we’re building.", status: "In development", plan: "Plan.", adjust: "Adjust.", continue: "Continue.", description: "Finances that keep up with real life.", cta: "Meet Alvi" },
     footer: "Technology for what comes next.",
     consent: {
       settings: "Cookie preferences", dialog: "Cookie preferences", preferencesIntro: "Choose which cookies you want to allow. Essential cookies always stay active so the site can work.", requiredTitle: "Essential cookies", requiredDescription: "Session, security and your preferences. Always active.", analyticsTitle: "Analytics cookies", analyticsDescription: "Help us understand how the site is used.", back: "Back", save: "Save preferences", message: "We use essential cookies to keep the site working and, with your permission, analytics cookies to understand how it is used and improve your experience. You can change your choice at any time.", customize: "Customize", reject: "Reject non-essential", accept: "Accept all",
     },
   },
   "es-ES": {
-    navigation: { products: "Productos", vision: "Visión", openMenu: "Abrir menú", closeMenu: "Cerrar menú" },
+    navigation: { openMenu: "Abrir menú", closeMenu: "Cerrar menú" },
     hero: { future: "El futuro no se predice.", built: "Se construye.", support: "Tecnología para transformar la intención en progreso." },
     products: { title: "Productos", support: "Lo que estamos construyendo.", status: "En desarrollo", plan: "Planifica.", adjust: "Ajusta.", continue: "Continúa.", description: "Finanzas que acompañan la vida real.", cta: "Conoce Alvi" },
-    beliefs: [
-      { title: "Autonomía.", text: "Creamos para que cada persona tenga más claridad y libertad para elegir y actuar." },
-      { title: "Constancia.", text: "Creemos en el progreso que sucede poco a poco y permanece." },
-      { title: "Largo plazo.", text: "Construimos soluciones que siguen siendo útiles cuando pasa la novedad." },
-      { title: "Impacto real.", text: "Simplificamos el día a día para abrir espacio a lo que importa." },
-    ],
-    vision: { title: "En lo que creemos", support: "Lo que sostiene cada producto." },
     footer: "Tecnología para lo que viene después.",
     consent: {
       settings: "Preferencias de cookies", dialog: "Preferencias de cookies", preferencesIntro: "Elige qué cookies quieres permitir. Las necesarias siempre permanecen activas para que el sitio funcione.", requiredTitle: "Cookies necesarias", requiredDescription: "Sesión, seguridad y tus preferencias. Siempre activas.", analyticsTitle: "Cookies de análisis", analyticsDescription: "Ayudan a entender cómo se utiliza el sitio.", back: "Volver", save: "Guardar preferencias", message: "Usamos cookies necesarias para que el sitio funcione y, si lo permites, cookies de análisis para entender cómo se utiliza y mejorar tu experiencia. Puedes cambiar tu elección cuando quieras.", customize: "Personalizar", reject: "Rechazar no necesarias", accept: "Aceptar todas",
     },
   },
   "fr-FR": {
-    navigation: { products: "Produits", vision: "Vision", openMenu: "Ouvrir le menu", closeMenu: "Fermer le menu" },
+    navigation: { openMenu: "Ouvrir le menu", closeMenu: "Fermer le menu" },
     hero: { future: "L’avenir ne se prédit pas.", built: "Il se construit.", support: "La technologie qui transforme l’intention en progrès." },
-    products: { title: "Produits", support: "Ce que nous construisons.", status: "En construction", plan: "Planifiez.", adjust: "Ajustez.", continue: "Continuez.", description: "Des finances qui suivent le rythme de la vraie vie.", cta: "Découvrir Alvi" },
-    beliefs: [
-      { title: "Autonomie.", text: "Nous créons pour que chacun ait plus de clarté et de liberté pour choisir et agir." },
-      { title: "Constance.", text: "Nous croyons au progrès qui se fait peu à peu et qui dure." },
-      { title: "Long terme.", text: "Nous construisons des solutions qui restent utiles une fois la nouveauté passée." },
-      { title: "Impact réel.", text: "Nous simplifions le quotidien pour faire de la place à ce qui compte." },
-    ],
-    vision: { title: "Ce en quoi nous croyons", support: "Ce qui soutient chaque produit." },
+    products: { title: "Produits", support: "Ce que nous construisons.", status: "En développement", plan: "Planifiez.", adjust: "Ajustez.", continue: "Continuez.", description: "Des finances qui suivent le rythme de la vraie vie.", cta: "Découvrir Alvi" },
     footer: "La technologie pour la suite.",
     consent: {
       settings: "Préférences de cookies", dialog: "Préférences de cookies", preferencesIntro: "Choisissez les cookies que vous souhaitez autoriser. Les cookies nécessaires restent toujours actifs pour le bon fonctionnement du site.", requiredTitle: "Cookies nécessaires", requiredDescription: "Session, sécurité et vos préférences. Toujours actifs.", analyticsTitle: "Cookies d’analyse", analyticsDescription: "Ils nous aident à comprendre comment le site est utilisé.", back: "Retour", save: "Enregistrer les préférences", message: "Nous utilisons des cookies nécessaires au fonctionnement du site et, avec votre accord, des cookies d’analyse pour comprendre son utilisation et améliorer votre expérience. Vous pouvez modifier votre choix à tout moment.", customize: "Personnaliser", reject: "Refuser les non essentiels", accept: "Tout accepter",
     },
   },
   "it-IT": {
-    navigation: { products: "Prodotti", vision: "Visione", openMenu: "Apri menu", closeMenu: "Chiudi menu" },
+    navigation: { openMenu: "Apri menu", closeMenu: "Chiudi menu" },
     hero: { future: "Il futuro non si prevede.", built: "Si costruisce.", support: "Tecnologia per trasformare l’intenzione in progresso." },
-    products: { title: "Prodotti", support: "Ciò che stiamo costruendo.", status: "In costruzione", plan: "Pianifica.", adjust: "Adatta.", continue: "Continua.", description: "Finanze che seguono la vita reale.", cta: "Scopri Alvi" },
-    beliefs: [
-      { title: "Autonomia.", text: "Creiamo perché ogni persona abbia più chiarezza e libertà di scegliere e agire." },
-      { title: "Costanza.", text: "Crediamo nel progresso che avviene poco alla volta e dura." },
-      { title: "Lungo termine.", text: "Costruiamo soluzioni che restano utili anche quando la novità passa." },
-      { title: "Impatto reale.", text: "Semplifichiamo il quotidiano per fare spazio a ciò che conta." },
-    ],
-    vision: { title: "Ciò in cui crediamo", support: "Ciò che sostiene ogni prodotto." },
+    products: { title: "Prodotti", support: "Ciò che stiamo costruendo.", status: "In sviluppo", plan: "Pianifica.", adjust: "Adatta.", continue: "Continua.", description: "Finanze che seguono la vita reale.", cta: "Scopri Alvi" },
     footer: "Tecnologia per ciò che viene dopo.",
     consent: {
       settings: "Preferenze sui cookie", dialog: "Preferenze sui cookie", preferencesIntro: "Scegli quali cookie desideri consentire. Quelli necessari restano sempre attivi per il funzionamento del sito.", requiredTitle: "Cookie necessari", requiredDescription: "Sessione, sicurezza e le tue preferenze. Sempre attivi.", analyticsTitle: "Cookie analitici", analyticsDescription: "Ci aiutano a capire come viene utilizzato il sito.", back: "Indietro", save: "Salva preferenze", message: "Utilizziamo i cookie necessari per il funzionamento del sito e, con il tuo consenso, i cookie analitici per capire come viene utilizzato e migliorare la tua esperienza. Puoi modificare la tua scelta in qualsiasi momento.", customize: "Personalizza", reject: "Rifiuta i non necessari", accept: "Accetta tutti",
@@ -263,12 +229,36 @@ export default function App() {
   const [cookiePreferencesOpen, setCookiePreferencesOpen] = useState(() => getStoredConsent() !== null)
   const [cookiePreferences, setCookiePreferences] = useState<CookiePreferences>(() => ({ analytics: getStoredConsent() === "granted" }))
   const copy = content[siteLocale]
-  const beliefs = copy.beliefs
+  const [route, setRoute] = useState(getRoute)
+  const routeInitialized = useRef(false)
 
   useEffect(() => {
     document.documentElement.lang = siteLocale
-    document.title = `Fatto - ${content[siteLocale].footer.replace(/\.$/, "")}`
-  }, [siteLocale])
+    document.title = route === "home"
+      ? `Fatto - ${content[siteLocale].footer.replace(/\.$/, "")}`
+      : `Fatto - ${routeLabel(route, siteLocale)}`
+  }, [route, siteLocale])
+
+  useEffect(() => {
+    const syncRoute = () => {
+      setRoute(getRoute())
+      setMenuOpen(false)
+      setLanguageOpen(false)
+    }
+    window.addEventListener("hashchange", syncRoute)
+    return () => window.removeEventListener("hashchange", syncRoute)
+  }, [])
+
+  useEffect(() => {
+    if (!routeInitialized.current) {
+      routeInitialized.current = true
+      return
+    }
+    if (route === "apps") trackAnalyticsEvent("navigation_products")
+    if (route === "about") trackAnalyticsEvent("navigation_vision")
+    window.scrollTo({ top: 0, behavior: "instant" })
+    document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true })
+  }, [route])
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setHeroReady(true))
@@ -290,7 +280,7 @@ export default function App() {
 
     document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element) => observer.observe(element))
     return () => observer.disconnect()
-  }, [])
+  }, [route])
 
   useEffect(() => {
     if (analyticsConsent) applyAnalyticsConsent(analyticsConsent)
@@ -370,8 +360,9 @@ export default function App() {
           </a>
 
           <nav className="fatto-desktop-nav" aria-label={siteLocale === "en-US" ? "Main navigation" : "Navegação principal"}>
-            <a href="#produtos" onClick={() => trackAnalyticsEvent("navigation_products")}>{copy.navigation.products}</a>
-            <a href="#visao" onClick={() => trackAnalyticsEvent("navigation_vision")}>{copy.navigation.vision}</a>
+            {routes.map((item) => (
+              <a key={item} href={routeHref(item)} aria-current={route === item ? "page" : undefined} onClick={closeMenu}>{routeLabel(item, siteLocale)}</a>
+            ))}
             <LanguagePicker />
           </nav>
 
@@ -394,14 +385,16 @@ export default function App() {
             inert={!menuOpen}
             aria-label={siteLocale === "en-US" ? "Mobile navigation" : "Navegação móvel"}
           >
-            <a href="#produtos" onClick={() => { trackAnalyticsEvent("navigation_products"); closeMenu() }}>{copy.navigation.products}</a>
-            <a href="#visao" onClick={() => { trackAnalyticsEvent("navigation_vision"); closeMenu() }}>{copy.navigation.vision}</a>
+            {routes.map((item) => (
+              <a key={item} href={routeHref(item)} aria-current={route === item ? "page" : undefined} onClick={closeMenu}>{routeLabel(item, siteLocale)}</a>
+            ))}
             <LanguagePicker mobile />
           </nav>
         </div>
       </header>
 
       <main>
+        {route === "home" ? (<>
         <section className="fatto-hero" id="inicio" aria-labelledby="hero-title">
           <div className="fatto-hero-inner">
             <div className="fatto-hero-signal" aria-hidden="true">
@@ -412,15 +405,17 @@ export default function App() {
               <span className="fatto-hero-signal-dot fatto-hero-signal-dot-four" />
             </div>
 
-            <h1 id="hero-title" className="fatto-hero-title">
+            <p className="studio-kicker">{studioLabel(siteLocale)}</p>
+            <h1 id="hero-title" className="fatto-hero-title" tabIndex={-1}>
               <span className="fatto-hero-line fatto-hero-line-muted"><span>{copy.hero.future}</span></span>
               <span className="fatto-hero-line fatto-hero-line-main"><strong>{copy.hero.built}</strong></span>
             </h1>
             <p className="fatto-hero-support">{copy.hero.support}</p>
+            <HeroStudio locale={siteLocale} />
           </div>
         </section>
 
-        <section className="fatto-section fatto-products" id="produtos" aria-labelledby="products-title">
+        <section className="fatto-section fatto-products" aria-labelledby="products-title">
           <div className="fatto-section-heading" data-reveal>
             <p className="fatto-section-index">01</p>
             <div>
@@ -429,7 +424,8 @@ export default function App() {
             </div>
           </div>
 
-          <article className="fatto-alvi-card" id="alvi" data-reveal>
+          <div className="fatto-products-list">
+          <article className="fatto-alvi-card" data-reveal>
             <img className="fatto-alvi-logo" src={alviLogo} alt="Alvi" />
             <div className="fatto-alvi-copy">
               <span className="fatto-status"><span aria-hidden="true" />{copy.products.status}</span>
@@ -441,7 +437,7 @@ export default function App() {
                 </h3>
                 <p>{copy.products.description}</p>
               </div>
-              <a className="fatto-alvi-link" href="#alvi" onClick={(event) => { event.preventDefault(); trackAnalyticsEvent("click_alvi") }}>
+              <a className="fatto-alvi-link" href={routeHref("apps")} onClick={() => trackAnalyticsEvent("click_alvi")}>
                 {copy.products.cta} <ArrowIcon />
               </a>
             </div>
@@ -452,26 +448,12 @@ export default function App() {
               <div className="fatto-alvi-mark-shell"><img src={alviMark} alt="" /></div>
             </div>
           </article>
-        </section>
-
-        <section className="fatto-section fatto-beliefs" id="visao" aria-labelledby="beliefs-title">
-          <div className="fatto-section-heading" data-reveal>
-            <p className="fatto-section-index">02</p>
-            <div>
-              <h2 id="beliefs-title">{copy.vision.title}</h2>
-              <p>{copy.vision.support}</p>
-            </div>
+          <ZazloFeature locale={siteLocale} />
           </div>
-
-          <ol className="fatto-beliefs-list" data-reveal>
-            {beliefs.map((belief, index) => (
-              <li key={belief.title}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p><strong>{belief.title}</strong> {belief.text}</p>
-              </li>
-            ))}
-          </ol>
         </section>
+
+        <HomeAbout locale={siteLocale} />
+        </>) : <StudioPage route={route} locale={siteLocale} onAlvi={() => trackAnalyticsEvent("click_alvi")} />}
       </main>
 
       <footer className="fatto-footer">
@@ -841,22 +823,6 @@ const styles = `
     .fatto-alvi-card:hover .fatto-route-three { transform: translate(-12px, 10px) scale(.9); }
   }
 
-  .fatto-beliefs {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border-top: 0;
-    padding-block: clamp(112px, 9vw, 156px);
-  }
-  .fatto-beliefs::before {
-    display: none;
-  }
-  .fatto-beliefs > * { position: relative; z-index: 1; }
-  .fatto-beliefs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 0 clamp(48px, 4vw, 76px); padding: 0; list-style: none; }
-  .fatto-beliefs-list li { display: flex; min-height: 0; flex-direction: column; gap: 0; padding: clamp(22px, 1.8vw, 28px); border: 1px solid #202024; border-radius: 16px; background: #121212; }
-  .fatto-beliefs-list li > span { color: var(--quiet); font-size: 13px; font-variant-numeric: tabular-nums; }
-  .fatto-beliefs-list p { margin: 10px 0 0; color: var(--muted); font-size: clamp(20px, 1.75vw, 29px); font-weight: 500; letter-spacing: -0.055em; line-height: 1.12; }
-  .fatto-beliefs-list strong { color: var(--text); font-weight: 650; }
 
   .fatto-footer { border-top: 1px solid var(--line); }
   .fatto-footer-inner { display: grid; grid-template-columns: 1fr auto; width: min(calc(100% - 48px), 1160px); align-items: center; gap: 24px; margin: 0 auto; padding: 32px 0; }
@@ -928,7 +894,6 @@ const styles = `
     .fatto-section { grid-template-columns: 1fr; gap: 54px; padding-inline: clamp(32px, 8vw, 80px); }
     .fatto-section-heading { max-width: 480px; }
     .fatto-alvi-card { grid-template-columns: minmax(0, 1.05fr) minmax(260px, .75fr); min-height: 560px; }
-    .fatto-beliefs-list { margin-left: 0; }
   }
 
   @media (max-width: 620px) {
@@ -1029,11 +994,6 @@ const styles = `
     .fatto-route-two { top: 13%; right: 26%; width: 64%; }
     .fatto-route-three { right: -8%; bottom: -54%; width: 55%; }
 
-    .fatto-beliefs { gap: 28px; margin-top: 0; padding: 82px 22px; }
-    .fatto-beliefs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-left: 0; }
-    .fatto-beliefs-list li { min-height: 178px; gap: 15px; padding: 17px; border-radius: 14px; }
-    .fatto-beliefs-list li > span { padding-top: 0; color: var(--quiet); font-size: 11px; }
-    .fatto-beliefs-list p { margin: 15px 0 0; font-size: clamp(18px, 5vw, 21px); font-weight: 500; line-height: 1.18; letter-spacing: -.045em; }
 
     .fatto-footer-inner { grid-template-columns: minmax(0, 1fr) auto; width: 100%; gap: 16px; padding: 30px 28px; }
     .fatto-footer p, .fatto-privacy-settings { font-size: 12px; }

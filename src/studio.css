@@ -1,0 +1,93 @@
+/* New studio pages extend the existing Fatto brand system. */
+.fatto-site .fatto-desktop-nav a[aria-current="page"],.fatto-site .fatto-mobile-nav a[aria-current="page"]{ color:var(--accent-soft); }
+.fatto-site .fatto-desktop-nav a[aria-current="page"]::before{opacity:1;transform:scale(1)}
+.fatto-site main{min-height:70vh}
+.studio-home,.studio-page{width:min(100% - 48px,1160px);margin:0 auto}
+.studio-home{padding:48px 0 116px}
+.studio-kicker{margin:0 0 12px;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.015em}
+.studio-home-top{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:34px}
+.studio-home-top h2{margin:0;color:var(--text);font-size:clamp(30px,5vw,58px);font-weight:500;letter-spacing:-.055em;line-height:1.02}
+.studio-home-top h2 span{color:var(--accent)}
+.studio-pill{display:inline-flex;gap:26px;align-items:center;justify-content:space-between;border:1px solid #414043;border-radius:99px;padding:11px 17px;font-size:14px;white-space:nowrap;transition:border-color .18s,color .18s}
+.studio-pill:hover,.studio-pill:focus-visible{border-color:var(--accent-soft);color:var(--accent-soft)}
+.studio-arrow{font-size:21px;line-height:1;display:inline-block;flex-shrink:0;color:var(--accent-soft)}
+.studio-page{padding:60px 0 88px}
+.studio-page-intro{padding:0 0 52px;max-width:980px}
+.studio-back{display:inline-flex;align-items:center;gap:10px;color:var(--muted)!important;font-size:13px;margin-bottom:68px}
+.studio-back:hover,.studio-back:focus-visible{color:var(--accent-soft)!important}
+.studio-page-intro .studio-kicker{font-size:14px;color:var(--accent-soft)}
+.studio-page-intro h1{margin:0;max-width:890px;color:var(--text);font-size:clamp(46px,7vw,94px);font-weight:500;letter-spacing:-.075em;line-height:.98;overflow-wrap:break-word}
+.studio-page-intro h1:focus{outline:none}
+.studio-page-summary{color:var(--muted);font-size:clamp(18px,2vw,23px);line-height:1.45;max-width:680px;margin:22px 0 0;letter-spacing:-.02em}
+.studio-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.studio-product{min-width:0;position:relative;display:flex;flex-direction:column;padding:28px;min-height:430px;border:1px solid #332a31;border-radius:20px;overflow:hidden}
+.studio-product-alvi{background:#200b13;color:#fff1f6;border-color:#592432}
+.studio-product-zazlo{background:#19291e;color:#eaf2e7;border-color:#334936}
+.studio-product-alvinho{background:#241b25;color:#f9e9f3;border-color:#4c3649}
+.studio-product-brand{position:relative;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.studio-product-brand img{width:auto;height:35px;max-width:100%;object-fit:contain}
+.studio-product-brand strong{font-size:35px;line-height:1;font-weight:660;letter-spacing:-.07em}
+.studio-product-brand strong span{color:var(--accent-soft)}
+.studio-product-zazlo .studio-product-brand strong span{color:#b3d7a5}
+.studio-product-status{font-size:12px;color:inherit;opacity:.76}
+.studio-product-content{position:relative;z-index:1;padding:52px 0 30px;flex:1}
+.studio-product-content h2{font-size:clamp(24px,2.9vw,39px);line-height:1;letter-spacing:-.055em;margin:0 0 15px;font-weight:550}
+.studio-product-content p,.studio-product-caption details p{font-size:15px;line-height:1.48;margin:0;color:inherit;opacity:.8}
+.studio-product-caption{position:relative;z-index:1}
+.studio-product-caption details{position:relative;z-index:2;border-top:1px solid #ffffff22;padding-top:16px}
+.studio-product-caption summary{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;cursor:pointer;font-size:14px}
+.studio-product-caption summary::-webkit-details-marker{display:none}
+.studio-product-caption summary span{font-size:20px;line-height:1}
+.studio-product-caption details[open] summary span{transform:rotate(45deg)}
+.studio-product-caption details p{margin-top:14px}
+.studio-note{font-size:14px;line-height:1.55;color:var(--muted);max-width:650px;margin:22px 0 0}
+.studio-page-content{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:64px;align-items:start}
+.studio-capability-list{border-top:1px solid var(--line)}
+.studio-capability-list article{display:grid;grid-template-columns:minmax(140px,.7fr) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.studio-capability-list h2{margin:0;font-size:22px;font-weight:520;letter-spacing:-.035em;line-height:1.15}
+.studio-capability-list p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.studio-page-aside{padding:22px 0}
+.studio-page-aside p{max-width:350px;font-size:14px;line-height:1.55;color:var(--muted);margin:28px 0 0}
+.studio-motif{display:grid;position:relative;height:240px;border:1px solid #3a2630;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,#391421 0%,#130e12 45%,#0b0b0c 80%);isolation:isolate;place-items:center}
+.studio-motif i{display:block;position:absolute;width:87px;height:87px;border:1px solid #ff5b7f80;border-radius:24%;left:calc(50% - 43.5px);top:calc(50% - 43.5px);transform:rotate(15deg) translateY(-18px)}
+.studio-motif i:nth-child(2){transform:rotate(35deg) translateY(-30px);border-color:#ff1d43a0}
+.studio-motif i:nth-child(3){transform:rotate(55deg) translateY(-42px);border-color:#ff1d4380}
+.studio-motif i:nth-child(4){transform:rotate(75deg) translateY(-54px);border-color:#ff1d4340}
+.studio-motif-about i{width:9px;height:9px;border-radius:50%;border:0;background:var(--accent-soft);left:40%;top:45%;transform:translate(-28px,0)}
+.studio-motif-about i:nth-child(2){transform:translate(14px,0)}
+.studio-motif-about i:nth-child(3){transform:translate(56px,0)}
+.studio-motif-about i:nth-child(4){transform:translate(98px,0)}
+.studio-next{display:flex;flex-wrap:wrap;gap:10px;margin-top:75px;padding-top:20px;border-top:1px solid var(--line)}
+.studio-next a{display:inline-flex;gap:17px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:14px}
+.studio-next a:hover,.studio-next a:focus-visible{border-color:var(--accent-soft);color:var(--accent-soft)}
+.fatto-site :where(a,button,summary):focus-visible{outline:2px solid var(--accent-soft);outline-offset:4px}
+@media(max-width:1000px){
+ .studio-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studio-page-content{gap:32px}
+}
+@media(max-width:850px){.studio-page-content{grid-template-columns:1fr}.studio-page-aside{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1fr);gap:20px;align-items:center}.studio-page-aside p{margin:0}.studio-motif{height:170px}}
+@media(max-width:650px){
+ .studio-home,.studio-page{width:calc(100% - 40px)}
+ .studio-home{padding:28px 0 74px}
+ .studio-home-top{align-items:flex-start;flex-direction:column;gap:18px}
+ .studio-page{padding:36px 0 65px}
+ .studio-back{margin-bottom:44px}
+ .studio-page-intro{padding-bottom:34px}
+ .studio-page-intro h1{font-size:clamp(41px,12vw,58px);letter-spacing:-.06em}
+ .studio-products{grid-template-columns:1fr}
+ .studio-product{padding:23px;min-height:350px;border-radius:15px}
+ .studio-product-content{padding:40px 0 29px}
+ .studio-capability-list article{grid-template-columns:1fr;gap:9px;padding:20px 0}
+ .studio-page-aside{grid-template-columns:1fr;padding:12px 0 0}
+ .studio-motif{height:155px}
+ .studio-next{margin-top:48px}
+}
+@media(prefers-reduced-motion:reduce){.fatto-site *, .fatto-site *::before,.fatto-site *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.fatto-hero .studio-pill{margin-top:34px}
+.fatto-products-list{display:grid;gap:14px;min-width:0}
+.studio-feature{min-height:320px;padding:clamp(26px,3vw,48px);border-radius:12px}
+.studio-feature .studio-product-brand{flex-direction:row;align-items:center;justify-content:space-between}
+.studio-feature .studio-product-content{display:flex;flex-direction:column;justify-content:flex-end;padding:52px 0 0}
+.studio-feature h3{max-width:12em;margin:0 0 15px;font-size:clamp(32px,4vw,64px);font-weight:500;letter-spacing:-.06em;line-height:.98}
+.studio-feature .studio-product-content p{max-width:34em;font-size:16px}
+.studio-home-top .studio-page-summary{font-size:18px}
