@@ -5,31 +5,25 @@ import fattoLogo from "./assets/fatto-logo.png"
 
 type AnalyticsConsent = "granted" | "denied"
 type Gtag = (...args: unknown[]) => void
-type Clarity = (...args: unknown[]) => void
 
-// Replace these placeholder values with the production identifiers before publishing.
 const GA_MEASUREMENT_ID = "G-YB5ZBL0Z02"
-const CLARITY_PROJECT_ID = "XXXXXXXXXX"
 const CONSENT_STORAGE_KEY = "fatto-analytics-consent"
-const COOKIE_PREFERENCES_STORAGE_KEY = "fatto-cookie-preferences"
+const LOCALE_STORAGE_KEY = "fatto-locale"
 
 type CookiePreferences = {
   analytics: boolean
-  marketing: boolean
 }
 
 declare global {
   interface Window {
     dataLayer?: unknown[]
     gtag?: Gtag
-    clarity?: Clarity & { q?: unknown[][] }
     [key: `ga-disable-${string}`]: boolean | undefined
   }
 }
 
 let googleAnalyticsInitialized = false
 let analyticsEnabled = false
-let clarityLoaded = false
 
 function isBrowser() {
   return typeof window !== "undefined" && typeof document !== "undefined"
@@ -56,38 +50,8 @@ function saveConsent(consent: AnalyticsConsent) {
   }
 }
 
-function getStoredCookiePreferences(): CookiePreferences {
-  const fallback = { analytics: getStoredConsent() === "granted", marketing: false }
-  if (!isBrowser()) return fallback
-
-  try {
-    const stored = window.localStorage.getItem(COOKIE_PREFERENCES_STORAGE_KEY)
-    if (!stored) return fallback
-
-    const preferences = JSON.parse(stored) as Partial<CookiePreferences>
-    if (typeof preferences.analytics !== "boolean" || typeof preferences.marketing !== "boolean") return fallback
-    return { analytics: preferences.analytics, marketing: preferences.marketing }
-  } catch {
-    return fallback
-  }
-}
-
-function saveCookiePreferences(preferences: CookiePreferences) {
-  if (!isBrowser()) return
-
-  try {
-    window.localStorage.setItem(COOKIE_PREFERENCES_STORAGE_KEY, JSON.stringify(preferences))
-  } catch {
-    // The page remains fully usable when browser storage is unavailable.
-  }
-}
-
 function hasConfiguredGoogleAnalyticsId() {
-  return /^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID) && GA_MEASUREMENT_ID !== "G-XXXXXXXXXX"
-}
-
-function hasConfiguredClarityId() {
-  return CLARITY_PROJECT_ID !== "XXXXXXXXXX" && CLARITY_PROJECT_ID.trim().length > 0
+  return /^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID)
 }
 
 function getGtag(): Gtag {
@@ -96,14 +60,6 @@ function getGtag(): Gtag {
     window.dataLayer?.push(arguments)
   }
   return window.gtag
-}
-
-function getClarity(): Clarity {
-  window.clarity = window.clarity || Object.assign(
-    (...args: unknown[]) => window.clarity?.q?.push(args),
-    { q: [] as unknown[][] },
-  )
-  return window.clarity!
 }
 
 function appendScript(id: string, source: string) {
@@ -156,16 +112,6 @@ function applyAnalyticsConsent(consent: AnalyticsConsent) {
       }
     }
 
-    if (hasConfiguredClarityId()) {
-      const clarity = getClarity()
-      clarity("consent")
-
-      if (!clarityLoaded) {
-        appendScript("fatto-microsoft-clarity", `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`)
-        clarityLoaded = true
-      }
-    }
-
     return
   }
 
@@ -180,8 +126,6 @@ function applyAnalyticsConsent(consent: AnalyticsConsent) {
       analytics_storage: "denied",
     })
   }
-
-  if (clarityLoaded) window.clarity?.("consent", false)
 }
 
 function trackAnalyticsEvent(eventName: "click_alvi" | "navigation_products" | "navigation_vision") {
@@ -190,6 +134,25 @@ function trackAnalyticsEvent(eventName: "click_alvi" | "navigation_products" | "
 }
 
 type SiteLocale = "pt-BR" | "en-US" | "es-ES" | "fr-FR" | "it-IT"
+
+function getStoredLocale(): SiteLocale {
+  if (!isBrowser()) return "pt-BR"
+
+  try {
+    const locale = window.localStorage.getItem(LOCALE_STORAGE_KEY)
+    return locale && Object.keys(content).includes(locale) ? (locale as SiteLocale) : "pt-BR"
+  } catch {
+    return "pt-BR"
+  }
+}
+
+function saveLocale(locale: SiteLocale) {
+  try {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, locale)
+  } catch {
+    // The page remains fully usable when browser storage is unavailable.
+  }
+}
 
 const localeLabels: Record<SiteLocale, { short: string; name: string }> = {
   "pt-BR": { short: "PT", name: "Português" },
@@ -213,7 +176,7 @@ const content = {
     vision: { title: "No que acreditamos", support: "O que sustenta cada produto." },
     footer: "Tecnologia para o que vem depois.",
     consent: {
-      settings: "Preferências de cookies", dialog: "Preferências de cookies", preferencesIntro: "Escolha quais cookies deseja permitir. Os necessários ficam sempre ativos para que o site funcione.", requiredTitle: "Cookies necessários", requiredDescription: "Sessão, segurança e suas preferências. Sempre ativos.", analyticsTitle: "Cookies de análise", analyticsDescription: "Ajudam a entender como o site é utilizado.", marketingTitle: "Cookies de marketing", marketingDescription: "Medem o desempenho de campanhas.", back: "Voltar", save: "Salvar preferências", message: "Usamos cookies necessários para o site funcionar e, se você permitir, cookies de análise para entender como ele é utilizado e melhorar sua experiência. Você pode mudar sua escolha quando quiser.", customize: "Personalizar", reject: "Rejeitar não necessários", accept: "Aceitar todos",
+      settings: "Preferências de cookies", dialog: "Preferências de cookies", preferencesIntro: "Escolha quais cookies deseja permitir. Os necessários ficam sempre ativos para que o site funcione.", requiredTitle: "Cookies necessários", requiredDescription: "Sessão, segurança e suas preferências. Sempre ativos.", analyticsTitle: "Cookies de análise", analyticsDescription: "Ajudam a entender como o site é utilizado.", back: "Voltar", save: "Salvar preferências", message: "Usamos cookies necessários para o site funcionar e, se você permitir, cookies de análise para entender como ele é utilizado e melhorar sua experiência. Você pode mudar sua escolha quando quiser.", customize: "Personalizar", reject: "Rejeitar não necessários", accept: "Aceitar todos",
     },
   },
   "en-US": {
@@ -229,7 +192,7 @@ const content = {
     vision: { title: "What we believe", support: "What sustains every product." },
     footer: "Technology for what comes next.",
     consent: {
-      settings: "Cookie preferences", dialog: "Cookie preferences", preferencesIntro: "Choose which cookies you want to allow. Essential cookies always stay active so the site can work.", requiredTitle: "Essential cookies", requiredDescription: "Session, security and your preferences. Always active.", analyticsTitle: "Analytics cookies", analyticsDescription: "Help us understand how the site is used.", marketingTitle: "Marketing cookies", marketingDescription: "Measure campaign performance.", back: "Back", save: "Save preferences", message: "We use essential cookies to keep the site working and, with your permission, analytics cookies to understand how it is used and improve your experience. You can change your choice at any time.", customize: "Customize", reject: "Reject non-essential", accept: "Accept all",
+      settings: "Cookie preferences", dialog: "Cookie preferences", preferencesIntro: "Choose which cookies you want to allow. Essential cookies always stay active so the site can work.", requiredTitle: "Essential cookies", requiredDescription: "Session, security and your preferences. Always active.", analyticsTitle: "Analytics cookies", analyticsDescription: "Help us understand how the site is used.", back: "Back", save: "Save preferences", message: "We use essential cookies to keep the site working and, with your permission, analytics cookies to understand how it is used and improve your experience. You can change your choice at any time.", customize: "Customize", reject: "Reject non-essential", accept: "Accept all",
     },
   },
   "es-ES": {
@@ -245,7 +208,7 @@ const content = {
     vision: { title: "En lo que creemos", support: "Lo que sostiene cada producto." },
     footer: "Tecnología para lo que viene después.",
     consent: {
-      settings: "Preferencias de cookies", dialog: "Preferencias de cookies", preferencesIntro: "Elige qué cookies quieres permitir. Las necesarias siempre permanecen activas para que el sitio funcione.", requiredTitle: "Cookies necesarias", requiredDescription: "Sesión, seguridad y tus preferencias. Siempre activas.", analyticsTitle: "Cookies de análisis", analyticsDescription: "Ayudan a entender cómo se utiliza el sitio.", marketingTitle: "Cookies de marketing", marketingDescription: "Miden el rendimiento de las campañas.", back: "Volver", save: "Guardar preferencias", message: "Usamos cookies necesarias para que el sitio funcione y, si lo permites, cookies de análisis para entender cómo se utiliza y mejorar tu experiencia. Puedes cambiar tu elección cuando quieras.", customize: "Personalizar", reject: "Rechazar no necesarias", accept: "Aceptar todas",
+      settings: "Preferencias de cookies", dialog: "Preferencias de cookies", preferencesIntro: "Elige qué cookies quieres permitir. Las necesarias siempre permanecen activas para que el sitio funcione.", requiredTitle: "Cookies necesarias", requiredDescription: "Sesión, seguridad y tus preferencias. Siempre activas.", analyticsTitle: "Cookies de análisis", analyticsDescription: "Ayudan a entender cómo se utiliza el sitio.", back: "Volver", save: "Guardar preferencias", message: "Usamos cookies necesarias para que el sitio funcione y, si lo permites, cookies de análisis para entender cómo se utiliza y mejorar tu experiencia. Puedes cambiar tu elección cuando quieras.", customize: "Personalizar", reject: "Rechazar no necesarias", accept: "Aceptar todas",
     },
   },
   "fr-FR": {
@@ -261,7 +224,7 @@ const content = {
     vision: { title: "Ce en quoi nous croyons", support: "Ce qui soutient chaque produit." },
     footer: "La technologie pour la suite.",
     consent: {
-      settings: "Préférences de cookies", dialog: "Préférences de cookies", preferencesIntro: "Choisissez les cookies que vous souhaitez autoriser. Les cookies nécessaires restent toujours actifs pour le bon fonctionnement du site.", requiredTitle: "Cookies nécessaires", requiredDescription: "Session, sécurité et vos préférences. Toujours actifs.", analyticsTitle: "Cookies d’analyse", analyticsDescription: "Ils nous aident à comprendre comment le site est utilisé.", marketingTitle: "Cookies marketing", marketingDescription: "Ils mesurent les performances des campagnes.", back: "Retour", save: "Enregistrer les préférences", message: "Nous utilisons des cookies nécessaires au fonctionnement du site et, avec votre accord, des cookies d’analyse pour comprendre son utilisation et améliorer votre expérience. Vous pouvez modifier votre choix à tout moment.", customize: "Personnaliser", reject: "Refuser les non essentiels", accept: "Tout accepter",
+      settings: "Préférences de cookies", dialog: "Préférences de cookies", preferencesIntro: "Choisissez les cookies que vous souhaitez autoriser. Les cookies nécessaires restent toujours actifs pour le bon fonctionnement du site.", requiredTitle: "Cookies nécessaires", requiredDescription: "Session, sécurité et vos préférences. Toujours actifs.", analyticsTitle: "Cookies d’analyse", analyticsDescription: "Ils nous aident à comprendre comment le site est utilisé.", back: "Retour", save: "Enregistrer les préférences", message: "Nous utilisons des cookies nécessaires au fonctionnement du site et, avec votre accord, des cookies d’analyse pour comprendre son utilisation et améliorer votre expérience. Vous pouvez modifier votre choix à tout moment.", customize: "Personnaliser", reject: "Refuser les non essentiels", accept: "Tout accepter",
     },
   },
   "it-IT": {
@@ -277,7 +240,7 @@ const content = {
     vision: { title: "Ciò in cui crediamo", support: "Ciò che sostiene ogni prodotto." },
     footer: "Tecnologia per ciò che viene dopo.",
     consent: {
-      settings: "Preferenze sui cookie", dialog: "Preferenze sui cookie", preferencesIntro: "Scegli quali cookie desideri consentire. Quelli necessari restano sempre attivi per il funzionamento del sito.", requiredTitle: "Cookie necessari", requiredDescription: "Sessione, sicurezza e le tue preferenze. Sempre attivi.", analyticsTitle: "Cookie analitici", analyticsDescription: "Ci aiutano a capire come viene utilizzato il sito.", marketingTitle: "Cookie di marketing", marketingDescription: "Misurano le prestazioni delle campagne.", back: "Indietro", save: "Salva preferenze", message: "Utilizziamo i cookie necessari per il funzionamento del sito e, con il tuo consenso, i cookie analitici per capire come viene utilizzato e migliorare la tua esperienza. Puoi modificare la tua scelta in qualsiasi momento.", customize: "Personalizza", reject: "Rifiuta i non necessari", accept: "Accetta tutti",
+      settings: "Preferenze sui cookie", dialog: "Preferenze sui cookie", preferencesIntro: "Scegli quali cookie desideri consentire. Quelli necessari restano sempre attivi per il funzionamento del sito.", requiredTitle: "Cookie necessari", requiredDescription: "Sessione, sicurezza e le tue preferenze. Sempre attivi.", analyticsTitle: "Cookie analitici", analyticsDescription: "Ci aiutano a capire come viene utilizzato il sito.", back: "Indietro", save: "Salva preferenze", message: "Utilizziamo i cookie necessari per il funzionamento del sito e, con il tuo consenso, i cookie analitici per capire come viene utilizzato e migliorare la tua esperienza. Puoi modificare la tua scelta in qualsiasi momento.", customize: "Personalizza", reject: "Rifiuta i non necessari", accept: "Accetta tutti",
     },
   },
 } as const
@@ -293,18 +256,19 @@ function ArrowIcon() {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [heroReady, setHeroReady] = useState(false)
-  const [siteLocale, setSiteLocale] = useState<SiteLocale>("pt-BR")
+  const [siteLocale, setSiteLocale] = useState<SiteLocale>(() => getStoredLocale())
   const [languageOpen, setLanguageOpen] = useState(false)
   const [analyticsConsent, setAnalyticsConsent] = useState<AnalyticsConsent | null>(() => getStoredConsent())
   const [consentBannerOpen, setConsentBannerOpen] = useState(() => getStoredConsent() === null)
   const [cookiePreferencesOpen, setCookiePreferencesOpen] = useState(() => getStoredConsent() !== null)
-  const [cookiePreferences, setCookiePreferences] = useState<CookiePreferences>(() => getStoredCookiePreferences())
+  const [cookiePreferences, setCookiePreferences] = useState<CookiePreferences>(() => ({ analytics: getStoredConsent() === "granted" }))
   const copy = content[siteLocale]
   const beliefs = copy.beliefs
 
   useEffect(() => {
-    document.title = "Fatto - Tecnologia para o que vem depois"
-  }, [])
+    document.documentElement.lang = siteLocale
+    document.title = `Fatto - ${content[siteLocale].footer.replace(/\.$/, "")}`
+  }, [siteLocale])
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setHeroReady(true))
@@ -339,25 +303,25 @@ export default function App() {
   const updateCookiePreferences = (preferences: CookiePreferences) => {
     const consent: AnalyticsConsent = preferences.analytics ? "granted" : "denied"
     saveConsent(consent)
-    saveCookiePreferences(preferences)
     setAnalyticsConsent(consent)
     setCookiePreferences(preferences)
     setCookiePreferencesOpen(false)
     setConsentBannerOpen(false)
   }
   const openConsentSummary = () => {
-    setCookiePreferences(getStoredCookiePreferences())
+    setCookiePreferences({ analytics: getStoredConsent() === "granted" })
     setCookiePreferencesOpen(false)
     setConsentBannerOpen(true)
   }
   const openCookiePreferences = () => {
-    setCookiePreferences(getStoredCookiePreferences())
+    setCookiePreferences({ analytics: getStoredConsent() === "granted" })
     setCookiePreferencesOpen(true)
     setConsentBannerOpen(true)
   }
   const selectLocale = (locale: SiteLocale) => {
     const scrollPosition = window.scrollY
     setSiteLocale(locale)
+    saveLocale(locale)
     setLanguageOpen(false)
     closeMenu()
 
@@ -377,7 +341,7 @@ export default function App() {
         <span>{localeLabels[siteLocale].short}</span>
         <span className="fatto-language-chevron" aria-hidden="true" />
       </button>
-      <div className="fatto-language-options" role="menu">
+      <div className="fatto-language-options" role="menu" inert={!languageOpen}>
         {(Object.entries(localeLabels) as [SiteLocale, { short: string; name: string }][]).map(([locale, label]) => (
           <button
             key={locale}
@@ -427,6 +391,7 @@ export default function App() {
           <nav
             id="fatto-mobile-navigation"
             className={`fatto-mobile-nav ${menuOpen ? "is-open" : ""}`}
+            inert={!menuOpen}
             aria-label={siteLocale === "en-US" ? "Mobile navigation" : "Navegação móvel"}
           >
             <a href="#produtos" onClick={() => { trackAnalyticsEvent("navigation_products"); closeMenu() }}>{copy.navigation.products}</a>
@@ -515,15 +480,14 @@ export default function App() {
             <p>Fatto Tecnologia Ltda.</p>
             <p>{copy.footer}</p>
           </div>
-          <p className="fatto-copyright">© 2026</p>
+          <div className="fatto-footer-meta">
+            <button className="fatto-privacy-settings" type="button" onClick={openConsentSummary}>
+              {copy.consent.settings}
+            </button>
+            <p className="fatto-copyright">© 2026</p>
+          </div>
         </div>
       </footer>
-
-      {!consentBannerOpen && (
-        <button className="fatto-privacy-settings" type="button" onClick={openConsentSummary}>
-          {copy.consent.settings}
-        </button>
-      )}
 
       {consentBannerOpen ? (
         <section className={`fatto-consent-banner ${cookiePreferencesOpen ? "is-preferences" : "is-summary"}`} role="dialog" aria-label={copy.consent.dialog} aria-modal="false">
@@ -558,22 +522,6 @@ export default function App() {
                     <small>{copy.consent.analyticsDescription}</small>
                   </span>
                 </div>
-                <div className="fatto-cookie-option">
-                  <button
-                    className={`fatto-cookie-switch ${cookiePreferences.marketing ? "is-active" : ""}`}
-                    type="button"
-                    role="switch"
-                    aria-checked={cookiePreferences.marketing}
-                    aria-label={copy.consent.marketingTitle}
-                    onClick={() => setCookiePreferences((preferences) => ({ ...preferences, marketing: !preferences.marketing }))}
-                  >
-                    <span aria-hidden="true" />
-                  </button>
-                  <span>
-                    <strong>{copy.consent.marketingTitle}</strong>
-                    <small>{copy.consent.marketingDescription}</small>
-                  </span>
-                </div>
               </div>
               <div className="fatto-consent-actions is-preferences">
                 <button className="fatto-consent-decline" type="button" onClick={() => setCookiePreferencesOpen(false)}>{copy.consent.back}</button>
@@ -587,8 +535,8 @@ export default function App() {
               </div>
               <div className="fatto-consent-actions">
                 <button className="fatto-consent-decline" type="button" onClick={openCookiePreferences}>{copy.consent.customize}</button>
-                <button className="fatto-consent-decline" type="button" onClick={() => updateCookiePreferences({ analytics: false, marketing: false })}>{copy.consent.reject}</button>
-                <button className="fatto-consent-accept" type="button" onClick={() => updateCookiePreferences({ analytics: true, marketing: true })}>{copy.consent.accept}</button>
+                <button className="fatto-consent-decline" type="button" onClick={() => updateCookiePreferences({ analytics: false })}>{copy.consent.reject}</button>
+                <button className="fatto-consent-accept" type="button" onClick={() => updateCookiePreferences({ analytics: true })}>{copy.consent.accept}</button>
               </div>
             </>
           )}
@@ -607,7 +555,7 @@ const styles = `
     --bg: #090909;
     --text: #f5f2ed;
     --muted: #a09da1;
-    --quiet: #646267;
+    --quiet: #7f7d82;
     --line: #282729;
     --accent: #ff1d43;
     --accent-soft: #ff5b7f;
@@ -917,10 +865,9 @@ const styles = `
   .fatto-footer-company p:first-child { color: var(--text); }
   .fatto-copyright { justify-self: end; color: var(--quiet) !important; }
 
-  .fatto-privacy-settings { position: fixed; z-index: 50; right: 20px; bottom: 20px; display: inline-flex; min-height: 36px; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid rgba(255, 255, 255, .15); border-radius: 999px; background: rgba(25, 25, 27, .66); box-shadow: 0 10px 30px rgba(0, 0, 0, .26), inset 0 1px rgba(255, 255, 255, .05); color: #d1ced3; font: inherit; font-size: 12px; font-weight: 450; letter-spacing: -.015em; cursor: pointer; backdrop-filter: blur(22px) saturate(150%); transition: border-color 180ms ease, color 180ms ease, background 180ms ease, transform 180ms ease; }
-  .fatto-privacy-settings::before { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(255, 29, 67, .15), 0 0 10px rgba(255, 29, 67, .36); content: ""; transition: transform 180ms ease, box-shadow 180ms ease; }
-  .fatto-privacy-settings:hover, .fatto-privacy-settings:focus-visible { border-color: rgba(255, 255, 255, .28); background: rgba(42, 42, 44, .78); color: var(--text); transform: translateY(-1px); }
-  .fatto-privacy-settings:hover::before, .fatto-privacy-settings:focus-visible::before { box-shadow: 0 0 0 4px rgba(255, 29, 67, .16), 0 0 12px rgba(255, 29, 67, .48); transform: scale(1.08); }
+  .fatto-footer-meta { display: grid; justify-items: end; gap: 5px; }
+  .fatto-privacy-settings { padding: 4px 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color 180ms ease; }
+  .fatto-privacy-settings:hover, .fatto-privacy-settings:focus-visible { color: var(--text); }
   .fatto-consent-banner { position: fixed; z-index: 51; right: 28px; bottom: 28px; left: auto; display: grid; width: min(420px, calc(100vw - 56px)); gap: 16px; padding: 20px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .16); border-radius: 24px; background: linear-gradient(145deg, rgba(42, 42, 45, .72), rgba(18, 18, 20, .84)); box-shadow: 0 18px 48px rgba(0, 0, 0, .36), inset 0 1px rgba(255, 255, 255, .10), inset 0 -1px rgba(0, 0, 0, .18); color: var(--text); backdrop-filter: blur(30px) saturate(155%); transform: none; }
   .fatto-consent-banner::before { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(132deg, rgba(255, 255, 255, .11) 0%, rgba(255, 255, 255, .025) 26%, transparent 52%); content: ""; pointer-events: none; }
   .fatto-consent-banner > * { position: relative; z-index: 1; }
@@ -1011,7 +958,6 @@ const styles = `
     .fatto-language-picker.is-mobile .fatto-language-options button::before { left: 0; }
     .fatto-language-picker.is-mobile .fatto-language-options button { padding: 9px 18px 9px 28px; }
     .fatto-language-picker.is-mobile .fatto-language-options button::before { left: 12px; }
-    .fatto-privacy-settings { right: 14px; bottom: 14px; min-height: 36px; padding-inline: 14px; }
     .fatto-consent-banner { right: auto; bottom: 14px; left: 50%; width: min(408px, calc(100vw - 28px)); gap: 12px; padding: 16px; border-radius: 18px; background: linear-gradient(145deg, rgba(38, 38, 42, .74), rgba(18, 18, 20, .78)); transform: translateX(-50%); }
     .fatto-consent-banner.is-preferences { width: min(408px, calc(100vw - 28px)); gap: 10px; padding: 16px; border-radius: 18px; }
     .fatto-consent-copy p { font-size: 14px; line-height: 1.38; }
@@ -1090,7 +1036,7 @@ const styles = `
     .fatto-beliefs-list p { margin: 15px 0 0; font-size: clamp(18px, 5vw, 21px); font-weight: 500; line-height: 1.18; letter-spacing: -.045em; }
 
     .fatto-footer-inner { grid-template-columns: minmax(0, 1fr) auto; width: 100%; gap: 16px; padding: 30px 28px; }
-    .fatto-footer p { font-size: 12px; }
+    .fatto-footer p, .fatto-privacy-settings { font-size: 12px; }
     .fatto-copyright { white-space: nowrap; }
   }
 

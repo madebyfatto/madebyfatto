@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
 react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
+      absoluteSocialImage(),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
@@ -46,6 +47,26 @@ react(),
     },
   }
 })
+
+const SITE_URL = 'https://madebyfatto.com.br'
+
+/** Link previews (WhatsApp, LinkedIn) need a full URL for the social image. */
+function absoluteSocialImage(): Plugin {
+  return {
+    name: 'absolute-social-image',
+    apply: 'build',
+    enforce: 'post',
+    // Runs after Vite writes the hashed asset paths into index.html.
+    generateBundle(_, bundle) {
+      const page = bundle['index.html']
+      if (page?.type !== 'asset') return
+
+      page.source = page.source
+        .toString()
+        .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")\//g, `$1${SITE_URL}/`)
+    },
+  }
+}
 
 type FigmaSiteConfiguration = {
   title?: string
