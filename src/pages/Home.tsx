@@ -1,5 +1,6 @@
+import { useRef } from "react"
 import AreaTexture from "../components/AreaTexture"
-import LiveTexture from "../components/LiveTexture"
+import Opening from "../components/Opening"
 import ProductTile from "../components/ProductTile"
 import RouteLink from "../components/RouteLink"
 import Statement from "../components/Statement"
@@ -12,15 +13,16 @@ const divisions: Division[] = ["web", "tools", "motion", "labs"]
 
 export default function Home() {
   const { copy } = useSite()
+  const dot = useRef<HTMLSpanElement>(null)
 
   return (
     <>
-      <section className="hero surface" aria-labelledby="page-title">
-        <LiveTexture name="home" />
+      <section className="hero" aria-labelledby="page-title">
         <h1 id="page-title" tabIndex={-1}>
-          <span>{copy.hero[0]}</span> <span className="hero-built">{copy.hero[1]}</span>
+          <span>{copy.hero[0]}</span> <span className="hero-end"><span className="hero-built">{copy.hero[1].replace(/\.$/, "")}</span><span className="hero-dot" ref={dot}>.</span></span>
         </h1>
         <p className="lead">{copy.support}</p>
+        <Opening dot={dot} />
       </section>
 
       <div className="tiles">

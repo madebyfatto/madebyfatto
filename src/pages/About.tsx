@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
-import alviLogo from "../assets/alvi-logo-positive.png"
-import zazloLogo from "../assets/zazlo-logo-dark-background.webp"
-import AlvinhoLogo from "../components/AlvinhoLogo"
+import alviIcon from "../assets/alvi-mark.png"
+import zazloIcon from "../assets/zazlo-icon.webp"
+import AlvinhoIcon from "../components/AlvinhoIcon"
 import AreaTexture from "../components/AreaTexture"
 import RouteLink from "../components/RouteLink"
 import ValueField from "../components/ValueField"
@@ -55,9 +55,9 @@ export default function About() {
         <div className="fronts-grid">
           <RouteLink className="front front-apps" to="apps">
             <span className="front-marks" aria-hidden="true">
-              <span><img src={alviLogo} alt="" width="745" height="334" /></span>
-              <span><img src={zazloLogo} alt="" width="480" height="225" /></span>
-              <span><AlvinhoLogo /></span>
+              <img src={alviIcon} alt="" width="1080" height="1080" />
+              <img src={zazloIcon} alt="" width="240" height="240" />
+              <AlvinhoIcon />
             </span>
             <span className="front-copy"><strong>Fatto Apps</strong><span>{copy.pages.apps.title}</span></span>
           </RouteLink>

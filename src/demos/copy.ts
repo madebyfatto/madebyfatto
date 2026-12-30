@@ -5,6 +5,7 @@ export type DemoCopy = {
   note: string; restart: string; less: string; more: string; currency: string
   goal: { name: string; expense: string; options: [string, string]; month: string; months: string }
   missions: { types: [string, string, string]; list: [string, string][] }
+  opening: { words: [string, string, string, string, string]; replay: string }
   hand: string
   draw: string
   tasks: { goal: string; done: string; reward: number; list: [string, string, string, string] }
@@ -30,6 +31,7 @@ export const demos: Record<Locale, DemoCopy> = {
         ["Montem a trilha da noite, uma música por pessoa.", "Criem um brinde novo, uma palavra de cada um."],
       ],
     },
+    opening: { words: ["Aplicativos", "Sites", "Ferramentas", "Movimento", "Experimentos"], replay: "Rever a abertura" },
     hand: "Toque em uma carta para virar.",
     draw: "Toque na carta para puxar a próxima.",
     tasks: { goal: "Meta de mesada", done: "Meta alcançada.", reward: 5, list: ["Arrumar a cama", "Regar as plantas", "Guardar os brinquedos", "Ajudar com a louça"] },
@@ -67,6 +69,7 @@ export const demos: Record<Locale, DemoCopy> = {
         ["Build tonight’s playlist, one song per person.", "Invent a new toast, one word from each of you."],
       ],
     },
+    opening: { words: ["Apps", "Websites", "Tools", "Motion", "Experiments"], replay: "Watch the opening again" },
     hand: "Tap a card to turn it over.",
     draw: "Tap the card to draw the next one.",
     tasks: { goal: "Allowance goal", done: "Goal reached.", reward: 5, list: ["Make the bed", "Water the plants", "Put the toys away", "Help with the dishes"] },
@@ -104,6 +107,7 @@ export const demos: Record<Locale, DemoCopy> = {
         ["Cread la música de la noche, una canción por persona.", "Inventad un brindis nuevo, una palabra de cada uno."],
       ],
     },
+    opening: { words: ["Aplicaciones", "Sitios", "Herramientas", "Movimiento", "Experimentos"], replay: "Ver la apertura otra vez" },
     hand: "Toca una carta para darle la vuelta.",
     draw: "Toca la carta para sacar la siguiente.",
     tasks: { goal: "Meta de la paga", done: "Meta alcanzada.", reward: 5, list: ["Hacer la cama", "Regar las plantas", "Guardar los juguetes", "Ayudar con los platos"] },
@@ -141,6 +145,7 @@ export const demos: Record<Locale, DemoCopy> = {
         ["Composez la playlist du soir, une chanson par personne.", "Inventez un nouveau toast, un mot chacun."],
       ],
     },
+    opening: { words: ["Applications", "Sites", "Outils", "Mouvement", "Expériences"], replay: "Revoir l’ouverture" },
     hand: "Touchez une carte pour la retourner.",
     draw: "Touchez la carte pour piocher la suivante.",
     tasks: { goal: "Objectif d’argent de poche", done: "Objectif atteint.", reward: 5, list: ["Faire son lit", "Arroser les plantes", "Ranger les jouets", "Aider à la vaisselle"] },
@@ -178,6 +183,7 @@ export const demos: Record<Locale, DemoCopy> = {
         ["Create la playlist della serata, una canzone a testa.", "Inventate un brindisi nuovo, una parola ciascuno."],
       ],
     },
+    opening: { words: ["App", "Siti", "Strumenti", "Movimento", "Esperimenti"], replay: "Rivedi l’apertura" },
     hand: "Tocca una carta per girarla.",
     draw: "Tocca la carta per pescare la prossima.",
     tasks: { goal: "Obiettivo della paghetta", done: "Obiettivo raggiunto.", reward: 5, list: ["Rifare il letto", "Annaffiare le piante", "Riordinare i giochi", "Aiutare con i piatti"] },
