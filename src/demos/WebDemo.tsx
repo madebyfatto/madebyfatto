@@ -1,60 +1,63 @@
 import { useEffect, useRef, useState } from "react"
-import Logo from "../components/Logo"
-import { useSite } from "../site"
+import SiteLook, { looks } from "../components/SiteLook"
 import Choices, { reducedMotion, useDemo } from "./shared"
 
-/** The same page goes from structure to content to design, at any screen width. */
+/** The same page in three art directions, on a computer or on a phone. */
 export default function WebDemo() {
-  const { copy } = useSite()
   const { web } = useDemo()
-  const [stage, setStage] = useState(0)
-  const [width, setWidth] = useState(100)
+  const [look, setLook] = useState(0)
+  const [previous, setPrevious] = useState(0)
+  const [screen, setScreen] = useState(0)
   const box = useRef<HTMLDivElement>(null)
-  const timers = useRef<number[]>([])
-  const stop = () => timers.current.forEach((timer) => window.clearTimeout(timer))
+  const timer = useRef(0)
+  const current = useRef(0)
 
-  // Goes through the three stages once, until someone takes over.
+  const show = (next: number) => {
+    if (next === current.current) return
+    setPrevious(current.current)
+    current.current = next
+    setLook(next)
+  }
+
+  // Goes through the directions until someone chooses one.
   useEffect(() => {
-    if (reducedMotion()) return setStage(2)
+    if (reducedMotion()) return
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      observer.disconnect()
-      timers.current = [1, 2].map((next) => window.setTimeout(() => setStage(next), next * 1300))
-    }, { threshold: 0.5 })
+      window.clearInterval(timer.current)
+      if (entry.isIntersecting && timer.current >= 0) timer.current = window.setInterval(() => show((current.current + 1) % looks.length), 3800)
+    }, { threshold: 0.4 })
     observer.observe(box.current!)
     return () => {
       observer.disconnect()
-      stop()
+      window.clearInterval(timer.current)
     }
   }, [])
 
+  const stop = () => {
+    window.clearInterval(timer.current)
+    timer.current = -1
+  }
+
   return (
-    <div className="demo demo-web">
-      <div className="web-stage" ref={box}>
-        <div className={`panel mini mini-${stage}`} style={{ width: `${width}%` }} aria-hidden="true">
-          <div className="mini-body">
-            <div className="mini-bar"><Logo /><span>Apps</span><span>Web</span><span>Tools</span></div>
-            <div className="mini-hero">
-              <p className="mini-title"><span>{copy.hero[0]} {copy.hero[1]}</span></p>
-              <p className="mini-text"><span>{copy.support}</span></p>
-              <p className="mini-button"><span>{copy.cta}</span></p>
-            </div>
-            <div className="mini-cards">
-              {copy.products.map((product) => <div key={product.id}><b>{product.name}</b><span>{product.tagline}</span></div>)}
-            </div>
+    <div className="demo demo-web" ref={box}>
+      <div className="web-stage">
+        <div className={`browser ${screen ? "is-phone" : ""}`} aria-hidden="true">
+          <div className="browser-bar"><i /><i /><i /></div>
+          <div className="browser-page">
+            <SiteLook look={looks[previous]} />
+            <div className="browser-new" key={look}><SiteLook look={looks[look]} /></div>
           </div>
         </div>
       </div>
-      <p className="measure" style={{ width: `${width}%` }} aria-hidden="true"><span>{Math.round(360 + ((width - 30) / 70) * 1080)} px</span></p>
-      <div className="toolbar">
-        <Choices label={web.label} options={web.stages} value={stage} onChange={(next) => {
+      <div className="web-controls">
+        <Choices label={web.label} options={web.looks} value={look} onChange={(next) => {
           stop()
-          setStage(next)
+          show(next)
         }} />
-        <label className="range">
-          <span>{web.width}</span>
-          <input type="range" min="30" max="100" value={width} onChange={(event) => setWidth(Number(event.target.value))} />
-        </label>
+        <Choices label={web.screen} options={web.screens} value={screen} onChange={(next) => {
+          stop()
+          setScreen(next)
+        }} />
       </div>
     </div>
   )

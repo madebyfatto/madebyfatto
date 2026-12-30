@@ -2,7 +2,7 @@ import type { Division } from "../content"
 import { useDemo } from "../demos/shared"
 import { useSite } from "../site"
 import Icon from "./Icon"
-import Logo from "./Logo"
+import SiteLook, { looks } from "./SiteLook"
 
 /** One small piece of interface per area, shown on the Home. */
 export default function Visual({ name }: { name: Division }) {
@@ -12,13 +12,7 @@ export default function Visual({ name }: { name: Division }) {
   if (name === "web") {
     return (
       <span className="visual visual-web" aria-hidden="true">
-        <span className="panel frame">
-          <Logo />
-          <span className="frame-title">{copy.hero[0]} {copy.hero[1]}</span>
-          <span className="frame-text">{copy.support}</span>
-          <i />
-          <span className="frame-cards"><b /><b /><b /></span>
-        </span>
+        {looks.map((look) => <span className="browser" key={look}><SiteLook look={look} /></span>)}
       </span>
     )
   }

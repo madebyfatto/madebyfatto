@@ -1,10 +1,9 @@
-import CodeTexture from "../components/CodeTexture"
+import AreaTexture from "../components/AreaTexture"
 import ProductTile from "../components/ProductTile"
 import RouteLink from "../components/RouteLink"
 import Statement from "../components/Statement"
 import Visual from "../components/Visual"
 import type { Division } from "../content"
-import BuilderDemo from "../demos/BuilderDemo"
 import { routeLabel } from "../router"
 import { useSite } from "../site"
 
@@ -20,8 +19,6 @@ export default function Home() {
           <span>{copy.hero[0]}</span> <span className="hero-built">{copy.hero[1]}</span>
         </h1>
         <p className="lead">{copy.support}</p>
-        <RouteLink className="button" to="apps">{copy.cta}</RouteLink>
-        <div className="stage hero-stage"><BuilderDemo /></div>
       </section>
 
       <div className="tiles">
@@ -35,7 +32,7 @@ export default function Home() {
         <div className="division-grid">
           {divisions.map((division) => (
             <RouteLink key={division} className={`division surface area-${division}`} to={division}>
-              {division === "tools" ? <CodeTexture /> : null}
+              <AreaTexture name={division} />
               <span className="division-copy">
                 <span className="eyebrow">Fatto {routeLabel(division, copy.aboutLabel)}</span>
                 <strong>{copy.pages[division].title}</strong>

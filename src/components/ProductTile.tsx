@@ -1,4 +1,5 @@
 import alviLogo from "../assets/alvi-logo-positive.png"
+import zazloLogo from "../assets/zazlo-logo-dark-background.webp"
 import { trackAnalyticsEvent } from "../analytics"
 import type { ProductId } from "../content"
 import ProductDemo from "../demos/ProductDemos"
@@ -18,6 +19,8 @@ export default function ProductTile({ id, full = false }: { id: ProductId; full?
         <div className="tile-top">
           {id === "alvi" ? (
             <img className="wordmark-image" src={alviLogo} alt="Alvi" width="745" height="334" />
+          ) : id === "zazlo" ? (
+            <img className="wordmark-image" src={zazloLogo} alt="Zazlo" width="480" height="225" />
           ) : (
             <p className="tile-name">{product.name}</p>
           )}

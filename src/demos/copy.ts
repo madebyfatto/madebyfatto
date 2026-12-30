@@ -2,14 +2,13 @@ import type { Locale } from "../content"
 
 type Rule = { name: string; before: string; after: string }
 export type DemoCopy = {
-  builder: { label: string; pieces: [string, string, string]; piece: string; color: string; colors: [string, string, string, string]; corners: string; theme: string; themes: [string, string]; save: string }
   note: string; restart: string; less: string; more: string; currency: string
   goal: { name: string; expense: string; options: [string, string]; month: string; months: string }
   ledger: { hint: string; left: string; income: number; entries: [string, number][] }
   missions: { types: [string, string, string]; list: [string, string][] }
   circle: { invite: string; result: (people: number, pairs: number) => string }
   tasks: { goal: string; done: string; reward: number; list: [string, string, string, string] }
-  web: { stages: [string, string, string]; label: string; width: string }
+  web: { looks: [string, string, string]; label: string; screens: [string, string]; screen: string }
   tools: { label: string; rules: [Rule, Rule, Rule]; middle: string; words: (count: number) => string }
   motion: { play: string; pause: string; label: string; curves: [string, string, string]; timeline: string }
   labs: { label: string; names: [string, string, string]; questions: [string, string, string]; hints: [string, string, string] }
@@ -17,7 +16,6 @@ export type DemoCopy = {
 
 export const demos: Record<Locale, DemoCopy> = {
   "pt-BR": {
-    builder: { label: "Monte uma peça", pieces: ["Gráfico", "Lista", "Progresso"], piece: "Componente", color: "Cor", colors: ["Rosa", "Violeta", "Laranja", "Azul"], corners: "Cantos", theme: "Tema", themes: ["Claro", "Escuro"], save: "Continuar" },
     less: "Diminuir",
     more: "Aumentar",
     note: "Demonstração ilustrativa, com dados fictícios.",
@@ -35,7 +33,7 @@ export const demos: Record<Locale, DemoCopy> = {
     },
     circle: { invite: "Convidar alguém", result: (people, pairs) => `${people} pessoas, ${pairs} ${pairs === 1 ? "encontro possível" : "encontros possíveis"}` },
     tasks: { goal: "Meta de mesada", done: "Meta alcançada.", reward: 5, list: ["Arrumar a cama", "Regar as plantas", "Guardar os brinquedos", "Ajudar com a louça"] },
-    web: { stages: ["Estrutura", "Conteúdo", "Design"], label: "Etapas de um site", width: "Largura da tela" },
+    web: { looks: ["Editorial", "Noturno", "Colorido"], label: "Direção visual", screens: ["Computador", "Celular"], screen: "Tela" },
     tools: {
       label: "Uma skill em ação",
       rules: [
@@ -55,7 +53,6 @@ export const demos: Record<Locale, DemoCopy> = {
     },
   },
   "en-US": {
-    builder: { label: "Build a piece", pieces: ["Chart", "List", "Progress"], piece: "Component", color: "Color", colors: ["Pink", "Violet", "Orange", "Blue"], corners: "Corners", theme: "Theme", themes: ["Light", "Dark"], save: "Continue" },
     less: "Decrease",
     more: "Increase",
     note: "Illustrative demo with fictional data.",
@@ -73,7 +70,7 @@ export const demos: Record<Locale, DemoCopy> = {
     },
     circle: { invite: "Invite someone", result: (people, pairs) => `${people} people, ${pairs} possible ${pairs === 1 ? "encounter" : "encounters"}` },
     tasks: { goal: "Allowance goal", done: "Goal reached.", reward: 5, list: ["Make the bed", "Water the plants", "Put the toys away", "Help with the dishes"] },
-    web: { stages: ["Structure", "Content", "Design"], label: "Stages of a website", width: "Screen width" },
+    web: { looks: ["Editorial", "Night", "Colorful"], label: "Art direction", screens: ["Computer", "Phone"], screen: "Screen" },
     tools: {
       label: "A skill at work",
       rules: [
@@ -93,7 +90,6 @@ export const demos: Record<Locale, DemoCopy> = {
     },
   },
   "es-ES": {
-    builder: { label: "Crea una pieza", pieces: ["Gráfico", "Lista", "Progreso"], piece: "Componente", color: "Color", colors: ["Rosa", "Violeta", "Naranja", "Azul"], corners: "Esquinas", theme: "Tema", themes: ["Claro", "Oscuro"], save: "Continuar" },
     less: "Reducir",
     more: "Aumentar",
     note: "Demostración ilustrativa con datos ficticios.",
@@ -111,7 +107,7 @@ export const demos: Record<Locale, DemoCopy> = {
     },
     circle: { invite: "Invitar a alguien", result: (people, pairs) => `${people} personas, ${pairs} ${pairs === 1 ? "encuentro posible" : "encuentros posibles"}` },
     tasks: { goal: "Meta de la paga", done: "Meta alcanzada.", reward: 5, list: ["Hacer la cama", "Regar las plantas", "Guardar los juguetes", "Ayudar con los platos"] },
-    web: { stages: ["Estructura", "Contenido", "Diseño"], label: "Etapas de un sitio", width: "Ancho de pantalla" },
+    web: { looks: ["Editorial", "Nocturno", "Colorido"], label: "Dirección visual", screens: ["Ordenador", "Móvil"], screen: "Pantalla" },
     tools: {
       label: "Una skill en acción",
       rules: [
@@ -131,7 +127,6 @@ export const demos: Record<Locale, DemoCopy> = {
     },
   },
   "fr-FR": {
-    builder: { label: "Composez une pièce", pieces: ["Graphique", "Liste", "Progression"], piece: "Composant", color: "Couleur", colors: ["Rose", "Violet", "Orange", "Bleu"], corners: "Angles", theme: "Thème", themes: ["Clair", "Sombre"], save: "Continuer" },
     less: "Diminuer",
     more: "Augmenter",
     note: "Démonstration illustrative, avec des données fictives.",
@@ -149,7 +144,7 @@ export const demos: Record<Locale, DemoCopy> = {
     },
     circle: { invite: "Inviter quelqu’un", result: (people, pairs) => `${people} personnes, ${pairs} ${pairs === 1 ? "rencontre possible" : "rencontres possibles"}` },
     tasks: { goal: "Objectif d’argent de poche", done: "Objectif atteint.", reward: 5, list: ["Faire son lit", "Arroser les plantes", "Ranger les jouets", "Aider à la vaisselle"] },
-    web: { stages: ["Structure", "Contenu", "Design"], label: "Étapes d’un site", width: "Largeur d’écran" },
+    web: { looks: ["Éditorial", "Nocturne", "Coloré"], label: "Direction visuelle", screens: ["Ordinateur", "Mobile"], screen: "Écran" },
     tools: {
       label: "Une skill en action",
       rules: [
@@ -169,7 +164,6 @@ export const demos: Record<Locale, DemoCopy> = {
     },
   },
   "it-IT": {
-    builder: { label: "Crea un pezzo", pieces: ["Grafico", "Lista", "Progresso"], piece: "Componente", color: "Colore", colors: ["Rosa", "Viola", "Arancione", "Blu"], corners: "Angoli", theme: "Tema", themes: ["Chiaro", "Scuro"], save: "Continua" },
     less: "Riduci",
     more: "Aumenta",
     note: "Dimostrazione illustrativa con dati fittizi.",
@@ -187,7 +181,7 @@ export const demos: Record<Locale, DemoCopy> = {
     },
     circle: { invite: "Invita qualcuno", result: (people, pairs) => `${people} persone, ${pairs} ${pairs === 1 ? "incontro possibile" : "incontri possibili"}` },
     tasks: { goal: "Obiettivo della paghetta", done: "Obiettivo raggiunto.", reward: 5, list: ["Rifare il letto", "Annaffiare le piante", "Riordinare i giochi", "Aiutare con i piatti"] },
-    web: { stages: ["Struttura", "Contenuto", "Design"], label: "Fasi di un sito", width: "Larghezza dello schermo" },
+    web: { looks: ["Editoriale", "Notturno", "Colorato"], label: "Direzione visiva", screens: ["Computer", "Telefono"], screen: "Schermo" },
     tools: {
       label: "Una skill in azione",
       rules: [

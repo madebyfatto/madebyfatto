@@ -81,7 +81,14 @@ function MissionDemo() {
 
   return (
     <div className="demo demo-mission">
-      <p className="mission" aria-live="polite"><span key={`${type}-${turn}`}>{missions.list[type][turn % 2]}</span></p>
+      <div className={`cards cards-${type}`}>
+        <i aria-hidden="true" />
+        <i aria-hidden="true" />
+        <p className="mission" aria-live="polite" key={`${type}-${turn}`}>
+          <small>{missions.types[type]}</small>
+          <span>{missions.list[type][turn % 2]}</span>
+        </p>
+      </div>
       <Menu label="Zazlo" options={missions.types} value={type} onChange={(next) => {
         setType(next)
         setTurn((value) => (next === type ? value + 1 : value))
@@ -107,7 +114,7 @@ function CircleDemo() {
     <div className="demo demo-circle">
       <svg viewBox="0 0 400 400" aria-hidden="true">
         {pairs.map(([a, b]) => <line key={`${a}-${b}`} x1={at(a)[0]} y1={at(a)[1]} x2={at(b)[0]} y2={at(b)[1]} />)}
-        {Array.from({ length: people }, (_, index) => <circle key={index} cx={at(index)[0]} cy={at(index)[1]} r="17" />)}
+        {Array.from({ length: people }, (_, index) => <circle key={index} cx={at(index)[0]} cy={at(index)[1]} r="19" />)}
       </svg>
       <p className="demo-result" aria-live="polite">{demo.circle.result(people, pairs.length)}</p>
       <div className="setting">

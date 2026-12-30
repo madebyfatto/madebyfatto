@@ -1,5 +1,5 @@
 import type { Division } from "../content"
-import CodeTexture from "./CodeTexture"
+import AreaTexture from "./AreaTexture"
 import LabsDemo from "../demos/LabsDemo"
 import MotionDemo from "../demos/MotionDemo"
 import ToolsDemo from "../demos/ToolsDemo"
@@ -14,7 +14,7 @@ export default function PageHero({ name, title, intro, status, demo }: Props) {
 
   return (
     <section className={`page-hero surface area-${demo}`} aria-labelledby="page-title">
-      {demo === "tools" ? <CodeTexture /> : null}
+      <AreaTexture name={demo} />
       <div className="hero-copy">
         <p className="eyebrow">Fatto {name}</p>
         <h1 id="page-title" tabIndex={-1}>{title}</h1>
