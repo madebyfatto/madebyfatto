@@ -27,7 +27,7 @@ export default function About() {
 
   return (
     <>
-      <section className="about surface" aria-labelledby="page-title">
+      <section className="about surface" data-tone="dark" aria-labelledby="page-title">
         <ValueField value={value} />
         <div className="about-top">
           <div className="hero-copy">

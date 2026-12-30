@@ -29,10 +29,13 @@ export default function Paths() {
     let frame = 0
     let last = 0
     let begin = 0
+    const filling = area.querySelector(".hero-built")?.getAnimations()[0]
 
     const draw = (now: number) => {
       const time = still ? 6 : (now - begin) / 1000
-      const drawn = still ? 1 : ease(time / 2.6)
+      // The lines arrive together with the color of "It is built", in the same time.
+      const filled = filling?.effect?.getComputedTiming().progress
+      const drawn = still ? 1 : ease(filling ? (filled ?? 1) : time / 0.8)
       context.clearRect(0, 0, width, height)
       context.strokeStyle = color
       const steps = Math.max(40, Math.round(width / 14))
