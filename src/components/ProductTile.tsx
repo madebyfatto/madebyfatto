@@ -13,7 +13,7 @@ export default function ProductTile({ id, full = false }: { id: ProductId; full?
   const product = copy.products.find((item) => item.id === id)!
 
   return (
-    <section className={`tile tile-${id}`} id={full ? id : undefined} aria-labelledby={`${id}-title`}>
+    <section className={`tile surface tile-${id}`} id={full ? id : undefined} aria-labelledby={`${id}-title`}>
       <div className="tile-copy">
         <div className="tile-top">
           {id === "alvi" ? (

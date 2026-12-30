@@ -1,3 +1,4 @@
+import CodeTexture from "../components/CodeTexture"
 import ProductTile from "../components/ProductTile"
 import RouteLink from "../components/RouteLink"
 import Statement from "../components/Statement"
@@ -33,7 +34,8 @@ export default function Home() {
         <p className="lead">{copy.beyondIntro}</p>
         <div className="division-grid">
           {divisions.map((division) => (
-            <RouteLink key={division} className={`division area-${division}`} to={division}>
+            <RouteLink key={division} className={`division surface area-${division}`} to={division}>
+              {division === "tools" ? <CodeTexture /> : null}
               <span className="division-copy">
                 <span className="eyebrow">Fatto {routeLabel(division, copy.aboutLabel)}</span>
                 <strong>{copy.pages[division].title}</strong>

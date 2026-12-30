@@ -6,7 +6,7 @@ export default function About() {
   const page = copy.pages.about
 
   return (
-    <section className="page-hero about-hero" aria-labelledby="page-title">
+    <section className="page-hero surface about-hero" aria-labelledby="page-title">
       <div className="hero-copy">
         <p className="eyebrow">{copy.aboutLabel}</p>
         <h1 id="page-title" tabIndex={-1}>{page.title}</h1>

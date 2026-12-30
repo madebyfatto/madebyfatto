@@ -45,6 +45,7 @@ export default function WebDemo() {
           </div>
         </div>
       </div>
+      <p className="measure" style={{ width: `${width}%` }} aria-hidden="true"><span>{Math.round(360 + ((width - 30) / 70) * 1080)} px</span></p>
       <div className="toolbar">
         <Choices label={web.label} options={web.stages} value={stage} onChange={(next) => {
           stop()
