@@ -69,6 +69,18 @@ function appendGoogleAnalyticsScript() {
   if (!scriptAlreadyExists) appendScript("fatto-google-analytics", source)
 }
 
+/** Google Analytics leaves its cookies behind when consent is withdrawn. */
+function deleteAnalyticsCookies() {
+  const host = window.location.hostname
+  const domains = ["", ...host.split(".").map((_, index, parts) => `; domain=.${parts.slice(index).join(".")}`)]
+
+  document.cookie.split("; ").map((cookie) => cookie.split("=")[0]).filter((name) => /^_ga(_|$)/.test(name)).forEach((name) => {
+    domains.forEach((domain) => {
+      document.cookie = `${name}=; max-age=0; path=/${domain}`
+    })
+  })
+}
+
 export function trackPageView() {
   if (!isBrowser() || !analyticsEnabled || !hasConfiguredGoogleAnalyticsId()) return
   window.gtag?.("event", "page_view", {
@@ -121,6 +133,7 @@ export function applyAnalyticsConsent(consent: AnalyticsConsent) {
       analytics_storage: "denied",
     })
   }
+  deleteAnalyticsCookies()
 }
 
 export function trackAnalyticsEvent(eventName: "click_alvi" | "navigation_products" | "navigation_vision") {
