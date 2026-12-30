@@ -1,12 +1,15 @@
 import alviLogo from "../assets/alvi-logo-positive.png"
 import { trackAnalyticsEvent } from "../analytics"
 import type { ProductId } from "../content"
+import ProductDemo from "../demos/ProductDemos"
 import { useSite } from "../site"
 import RouteLink from "./RouteLink"
 
-/** `full` adds the longer explanation used on the Apps page. */
+/** `full` shows the second demonstration, used on the Apps page. */
 export default function ProductTile({ id, full = false }: { id: ProductId; full?: boolean }) {
   const { copy } = useSite()
+  // The explanation goes with the demonstration that shows it.
+  const showExample = id === "alvi" ? !full : full
   const product = copy.products.find((item) => item.id === id)!
 
   return (
@@ -19,7 +22,7 @@ export default function ProductTile({ id, full = false }: { id: ProductId; full?
         )}
         <h2 id={`${id}-title`}>{product.tagline}</h2>
         <p className="tile-text">{product.description}</p>
-        {full ? <p className="tile-example">{product.example}</p> : null}
+        {showExample ? <p className="tile-example">{product.example}</p> : null}
         <p className="status">{product.status}</p>
         {full ? null : (
           <RouteLink
@@ -33,11 +36,7 @@ export default function ProductTile({ id, full = false }: { id: ProductId; full?
           </RouteLink>
         )}
       </div>
-      {id === "alvi" ? (
-        <div className="alvi-dots" aria-hidden="true"><i /><i /></div>
-      ) : (
-        <p className="tile-wordmark" aria-hidden="true">{product.name.toLowerCase()}{id === "zazlo" ? "." : ""}</p>
-      )}
+      <ProductDemo id={id} full={full} />
     </section>
   )
 }
