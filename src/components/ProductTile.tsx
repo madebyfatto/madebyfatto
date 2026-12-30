@@ -14,16 +14,17 @@ export default function ProductTile({ id, full = false }: { id: ProductId; full?
 
   return (
     <section className={`tile tile-${id}`} id={full ? id : undefined} aria-labelledby={`${id}-title`}>
-      <div className="tile-copy" data-reveal>
-        {id === "alvi" ? (
-          <img className="wordmark-image" src={alviLogo} alt="Alvi" width="745" height="334" />
-        ) : (
-          <p className="tile-name">{product.name}</p>
-        )}
+      <div className="tile-copy">
+        <div className="tile-top">
+          {id === "alvi" ? (
+            <img className="wordmark-image" src={alviLogo} alt="Alvi" width="745" height="334" />
+          ) : (
+            <p className="tile-name">{product.name}</p>
+          )}
+          <p className="badge">{product.status}</p>
+        </div>
         <h2 id={`${id}-title`}>{product.tagline}</h2>
-        <p className="tile-text">{product.description}</p>
-        {showExample ? <p className="tile-example">{product.example}</p> : null}
-        <p className="status">{product.status}</p>
+        <p className="tile-text">{product.description}{showExample ? ` ${product.example}` : ""}</p>
         {full ? null : (
           <RouteLink
             className="text-link"

@@ -11,7 +11,7 @@ export default function ToolsDemo() {
   const count = parts.join("").trim().split(/\s+/).length
 
   return (
-    <div className="demo demo-tools">
+    <div className="demo demo-tools panel">
       <p className="tools-text" aria-live="polite">
         {parts.map((part, index) => {
           const rule = index === 3 ? 2 : index === 2 ? null : index
@@ -23,11 +23,12 @@ export default function ToolsDemo() {
           )
         })}
       </p>
-      <div className="demo-controls">
-        <div className="toggles" role="group" aria-label={tools.label}>
+      <div className="tools-side">
+        <p className="panel-title">{tools.label}</p>
+        <div className="menu-list" role="group" aria-label={tools.label}>
           {tools.rules.map((rule, index) => (
-            <button key={rule.name} type="button" aria-pressed={on[index]} onClick={() => setOn((list) => list.map((value, item) => (item === index ? !value : value)))}>
-              <i aria-hidden="true" />{rule.name}
+            <button className="row" key={rule.name} type="button" aria-pressed={on[index]} onClick={() => setOn((list) => list.map((value, item) => (item === index ? !value : value)))}>
+              <span>{rule.name}</span><i aria-hidden="true" />
             </button>
           ))}
         </div>

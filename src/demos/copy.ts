@@ -2,8 +2,9 @@ import type { Locale } from "../content"
 
 type Rule = { name: string; before: string; after: string }
 export type DemoCopy = {
-  note: string; restart: string; currency: string
-  goal: { name: string; ask: string; expense: string; options: [string, string]; month: string; months: string }
+  builder: { label: string; pieces: [string, string, string]; piece: string; color: string; colors: [string, string, string, string]; corners: string; theme: string; themes: [string, string]; save: string }
+  note: string; restart: string; less: string; more: string; currency: string
+  goal: { name: string; expense: string; options: [string, string]; month: string; months: string }
   ledger: { hint: string; left: string; income: number; entries: [string, number][] }
   missions: { types: [string, string, string]; list: [string, string][] }
   circle: { invite: string; result: (people: number, pairs: number) => string }
@@ -16,10 +17,13 @@ export type DemoCopy = {
 
 export const demos: Record<Locale, DemoCopy> = {
   "pt-BR": {
+    builder: { label: "Monte uma peça", pieces: ["Gráfico", "Lista", "Progresso"], piece: "Componente", color: "Cor", colors: ["Rosa", "Violeta", "Laranja", "Azul"], corners: "Cantos", theme: "Tema", themes: ["Claro", "Escuro"], save: "Continuar" },
+    less: "Diminuir",
+    more: "Aumentar",
     note: "Demonstração ilustrativa, com dados fictícios.",
     restart: "Recomeçar",
     currency: "BRL",
-    goal: { name: "Viagem", ask: "E se surgir uma despesa?", expense: "Despesa inesperada", options: ["Manter o valor", "Manter o prazo"], month: "por mês", months: "meses" },
+    goal: { name: "Viagem", expense: "Despesa inesperada", options: ["Manter o valor", "Manter o prazo"], month: "por mês", months: "meses" },
     ledger: { hint: "Toque para incluir ou retirar.", left: "Sobra no mês", income: 4000, entries: [["Aluguel", 1800], ["Mercado", 700], ["Transporte", 300], ["Lazer", 400]] },
     missions: {
       types: ["Desafio", "Descoberta", "Colaboração"],
@@ -51,10 +55,13 @@ export const demos: Record<Locale, DemoCopy> = {
     },
   },
   "en-US": {
+    builder: { label: "Build a piece", pieces: ["Chart", "List", "Progress"], piece: "Component", color: "Color", colors: ["Pink", "Violet", "Orange", "Blue"], corners: "Corners", theme: "Theme", themes: ["Light", "Dark"], save: "Continue" },
+    less: "Decrease",
+    more: "Increase",
     note: "Illustrative demo with fictional data.",
     restart: "Start over",
     currency: "USD",
-    goal: { name: "Trip", ask: "What if an expense comes up?", expense: "Unexpected expense", options: ["Keep the amount", "Keep the date"], month: "per month", months: "months" },
+    goal: { name: "Trip", expense: "Unexpected expense", options: ["Keep the amount", "Keep the date"], month: "per month", months: "months" },
     ledger: { hint: "Tap to include or remove.", left: "Left this month", income: 4000, entries: [["Rent", 1800], ["Groceries", 700], ["Transport", 300], ["Leisure", 400]] },
     missions: {
       types: ["Challenge", "Discovery", "Teamwork"],
@@ -86,10 +93,13 @@ export const demos: Record<Locale, DemoCopy> = {
     },
   },
   "es-ES": {
+    builder: { label: "Crea una pieza", pieces: ["Gráfico", "Lista", "Progreso"], piece: "Componente", color: "Color", colors: ["Rosa", "Violeta", "Naranja", "Azul"], corners: "Esquinas", theme: "Tema", themes: ["Claro", "Oscuro"], save: "Continuar" },
+    less: "Reducir",
+    more: "Aumentar",
     note: "Demostración ilustrativa con datos ficticios.",
     restart: "Empezar de nuevo",
     currency: "EUR",
-    goal: { name: "Viaje", ask: "¿Y si surge un gasto?", expense: "Gasto inesperado", options: ["Mantener el importe", "Mantener el plazo"], month: "al mes", months: "meses" },
+    goal: { name: "Viaje", expense: "Gasto inesperado", options: ["Mantener el importe", "Mantener el plazo"], month: "al mes", months: "meses" },
     ledger: { hint: "Toca para incluir o quitar.", left: "Queda este mes", income: 4000, entries: [["Alquiler", 1800], ["Compra", 700], ["Transporte", 300], ["Ocio", 400]] },
     missions: {
       types: ["Desafío", "Descubrimiento", "Colaboración"],
@@ -121,10 +131,13 @@ export const demos: Record<Locale, DemoCopy> = {
     },
   },
   "fr-FR": {
+    builder: { label: "Composez une pièce", pieces: ["Graphique", "Liste", "Progression"], piece: "Composant", color: "Couleur", colors: ["Rose", "Violet", "Orange", "Bleu"], corners: "Angles", theme: "Thème", themes: ["Clair", "Sombre"], save: "Continuer" },
+    less: "Diminuer",
+    more: "Augmenter",
     note: "Démonstration illustrative, avec des données fictives.",
     restart: "Recommencer",
     currency: "EUR",
-    goal: { name: "Voyage", ask: "Et si une dépense survient ?", expense: "Dépense imprévue", options: ["Garder le montant", "Garder l’échéance"], month: "par mois", months: "mois" },
+    goal: { name: "Voyage", expense: "Dépense imprévue", options: ["Garder le montant", "Garder l’échéance"], month: "par mois", months: "mois" },
     ledger: { hint: "Touchez pour ajouter ou retirer.", left: "Reste ce mois-ci", income: 4000, entries: [["Loyer", 1800], ["Courses", 700], ["Transport", 300], ["Loisirs", 400]] },
     missions: {
       types: ["Défi", "Découverte", "Collaboration"],
@@ -156,10 +169,13 @@ export const demos: Record<Locale, DemoCopy> = {
     },
   },
   "it-IT": {
+    builder: { label: "Crea un pezzo", pieces: ["Grafico", "Lista", "Progresso"], piece: "Componente", color: "Colore", colors: ["Rosa", "Viola", "Arancione", "Blu"], corners: "Angoli", theme: "Tema", themes: ["Chiaro", "Scuro"], save: "Continua" },
+    less: "Riduci",
+    more: "Aumenta",
     note: "Dimostrazione illustrativa con dati fittizi.",
     restart: "Ricomincia",
     currency: "EUR",
-    goal: { name: "Viaggio", ask: "E se arriva una spesa?", expense: "Spesa imprevista", options: ["Mantieni l’importo", "Mantieni la scadenza"], month: "al mese", months: "mesi" },
+    goal: { name: "Viaggio", expense: "Spesa imprevista", options: ["Mantieni l’importo", "Mantieni la scadenza"], month: "al mese", months: "mesi" },
     ledger: { hint: "Tocca per includere o togliere.", left: "Resta questo mese", income: 4000, entries: [["Affitto", 1800], ["Spesa", 700], ["Trasporti", 300], ["Svago", 400]] },
     missions: {
       types: ["Sfida", "Scoperta", "Collaborazione"],

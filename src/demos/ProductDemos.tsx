@@ -1,47 +1,45 @@
 import { useState } from "react"
 import type { ProductId } from "../content"
-import Choices, { useDemo, useMoney, useTween } from "./shared"
+import Icon from "../components/Icon"
+import Choices, { Menu, Stepper, useDemo, useMoney, useTween } from "./shared"
 
 const GOAL = 6000
 const MONTHLY = 500
-const EXPENSE = 1500
-const x = (month: number) => 24 + month * 48
-const y = (value: number) => 236 - (value / GOAL) * 200
+const x = (month: number) => 20 + month * 30
+const y = (value: number) => 196 - (value / GOAL) * 150
 
 /** Alvi: an expense interrupts a goal, and two ways of adjusting it are compared. */
 function GoalDemo() {
   const demo = useDemo()
   const money = useMoney()
-  const [choice, setChoice] = useState<number | null>(null)
-  const months = choice === 0 ? 15 : 12
-  const monthly = choice === 1 ? 750 : MONTHLY
-  const [drop, end, perMonth] = useTween([choice === null ? 0 : EXPENSE, months, monthly])
+  const [expense, setExpense] = useState(1500)
+  const [choice, setChoice] = useState(0)
+  const months = choice === 0 ? 12 + expense / MONTHLY : 12
+  const monthly = choice === 1 ? MONTHLY + expense / 6 : MONTHLY
+  const [drop, end, perMonth] = useTween([expense, months, monthly])
 
   return (
     <div className="demo demo-goal">
-      <div className="demo-figures" aria-live="polite">
-        <p><strong>{money(Math.round(perMonth))}</strong><span>{demo.goal.month}</span></p>
-        <p><strong>{Math.round(end)}</strong><span>{demo.goal.months}</span></p>
+      <div className="demo-head">
+        <p className="panel-title">{demo.goal.name}, {money(GOAL)}</p>
+        <div className="demo-figures" aria-live="polite">
+          <p><strong>{money(Math.round(perMonth))}</strong> {demo.goal.month}</p>
+          <p><strong>{Math.round(end)}</strong> {demo.goal.months}</p>
+        </div>
       </div>
-      <svg viewBox="0 0 768 268" aria-hidden="true">
-        <path className="chart-goal" d={`M24 ${y(GOAL)}H744`} />
-        <path className="chart-base" d="M24 236H744" />
+      <svg viewBox="0 0 580 212" aria-hidden="true">
+        <defs><linearGradient id="goal-fill" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#ff1646" stopOpacity="0.16" /><stop offset="1" stopColor="#ff1646" stopOpacity="0" /></linearGradient></defs>
+        <path className="chart-grid" d={`M20 ${y(0)}H560M20 ${y(2000)}H560M20 ${y(4000)}H560M20 ${y(GOAL)}H560`} />
+        <path className="chart-fill" d={`M${x(0)} ${y(0)}L${x(6)} ${y(3000)}V${y(3000 - drop)}L${x(end)} ${y(GOAL)}V${y(0)}Z`} />
         <path className="chart-plan" d={`M${x(0)} ${y(0)}L${x(12)} ${y(GOAL)}`} />
         <path className="chart-line" d={`M${x(0)} ${y(0)}L${x(6)} ${y(3000)}V${y(3000 - drop)}L${x(end)} ${y(GOAL)}`} />
-        <circle className="chart-dot" cx={x(end)} cy={y(GOAL)} r="9" />
-        <text x="24" y={y(GOAL) - 14}>{demo.goal.name}, {money(GOAL)}</text>
-        <text className="chart-expense" x={x(6) + 14} y={y(1500) + 26} style={{ opacity: drop / EXPENSE }}>{demo.goal.expense}, {money(EXPENSE)}</text>
+        <circle className="chart-dot" cx={x(end)} cy={y(GOAL)} r="6" />
       </svg>
-      <div className="demo-controls">
-        {choice === null ? (
-          <button className="button" type="button" onClick={() => setChoice(0)}>{demo.goal.ask}</button>
-        ) : (
-          <>
-            <Choices label={demo.goal.ask} options={demo.goal.options} value={choice} onChange={setChoice} />
-            <button className="demo-reset" type="button" onClick={() => setChoice(null)}>{demo.restart}</button>
-          </>
-        )}
+      <div className="setting">
+        <span>{demo.goal.expense}</span>
+        <Stepper label={demo.goal.expense} text={money(expense)} value={expense} min={0} max={3000} step={500} onChange={setExpense} />
       </div>
+      <Choices label={demo.goal.name} options={demo.goal.options} value={choice} onChange={setChoice} />
     </div>
   )
 }
@@ -56,8 +54,9 @@ function LedgerDemo() {
 
   return (
     <div className="demo demo-ledger">
-      <div className="demo-figures" aria-live="polite">
-        <p><strong>{money(Math.round(shown))}</strong><span>{ledger.left}</span></p>
+      <div className="demo-head">
+        <p className="panel-title">{ledger.left}</p>
+        <div className="demo-figures" aria-live="polite"><p><strong>{money(Math.round(shown))}</strong></p></div>
       </div>
       <div className="ledger-bar" aria-hidden="true">
         {ledger.entries.map(([name, value], index) => <i key={name} style={{ width: `${active[index] ? (value / ledger.income) * 100 : 0}%` }} />)}
@@ -65,7 +64,7 @@ function LedgerDemo() {
       <div className="ledger-list" role="group" aria-label={ledger.hint}>
         {ledger.entries.map(([name, value], index) => (
           <button key={name} type="button" aria-pressed={active[index]} onClick={() => setActive((list) => list.map((on, item) => (item === index ? !on : on)))}>
-            <span>{name}</span><span>{money(value)}</span>
+            <span>{name}</span><span>{money(value)}</span><Icon name="check" />
           </button>
         ))}
       </div>
@@ -83,12 +82,10 @@ function MissionDemo() {
   return (
     <div className="demo demo-mission">
       <p className="mission" aria-live="polite"><span key={`${type}-${turn}`}>{missions.list[type][turn % 2]}</span></p>
-      <div className="demo-controls">
-        <Choices label="Zazlo" options={missions.types} value={type} onChange={(next) => {
-          setType(next)
-          setTurn((value) => (next === type ? value + 1 : value))
-        }} />
-      </div>
+      <Menu label="Zazlo" options={missions.types} value={type} onChange={(next) => {
+        setType(next)
+        setTurn((value) => (next === type ? value + 1 : value))
+      }} />
     </div>
   )
 }
@@ -110,11 +107,12 @@ function CircleDemo() {
     <div className="demo demo-circle">
       <svg viewBox="0 0 400 400" aria-hidden="true">
         {pairs.map(([a, b]) => <line key={`${a}-${b}`} x1={at(a)[0]} y1={at(a)[1]} x2={at(b)[0]} y2={at(b)[1]} />)}
-        {Array.from({ length: people }, (_, index) => <circle key={index} cx={at(index)[0]} cy={at(index)[1]} r="20" />)}
+        {Array.from({ length: people }, (_, index) => <circle key={index} cx={at(index)[0]} cy={at(index)[1]} r="17" />)}
       </svg>
       <p className="demo-result" aria-live="polite">{demo.circle.result(people, pairs.length)}</p>
-      <div className="demo-controls">
-        <button className="button" type="button" onClick={() => setPeople(people < 8 ? people + 1 : 2)}>{people < 8 ? demo.circle.invite : demo.restart}</button>
+      <div className="setting">
+        <span>{demo.circle.invite}</span>
+        <Stepper label={demo.circle.invite} text={String(people)} value={people} min={2} max={8} onChange={setPeople} />
       </div>
     </div>
   )
@@ -140,8 +138,7 @@ function TasksDemo() {
       <div className="tasks-list" role="group" aria-label={tasks.goal}>
         {tasks.list.map((task, index) => (
           <button key={task} type="button" aria-pressed={done[index]} onClick={() => setDone((list) => list.map((on, item) => (item === index ? !on : on)))}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" /><path d="m7 12.4 3.4 3.4L17 9" /></svg>
-            {task}
+            <span>{task}</span><Icon name="check" />
           </button>
         ))}
       </div>
@@ -153,10 +150,12 @@ function TasksDemo() {
 export default function ProductDemo({ id, full }: { id: ProductId; full: boolean }) {
   const { note } = useDemo()
   return (
-    <div className="tile-demo">
-      {id === "alvi" ? (full ? <LedgerDemo /> : <GoalDemo />)
-        : id === "zazlo" ? (full ? <CircleDemo /> : <MissionDemo />)
-        : <TasksDemo />}
+    <div className="stage tile-demo">
+      <div className="panel">
+        {id === "alvi" ? (full ? <LedgerDemo /> : <GoalDemo />)
+          : id === "zazlo" ? (full ? <CircleDemo /> : <MissionDemo />)
+          : <TasksDemo />}
+      </div>
       <p className="demo-note">{note}</p>
     </div>
   )

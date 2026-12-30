@@ -62,7 +62,7 @@ export default function LabsDemo() {
         const rows = Math.floor(height / gap)
         if (study === 2 && !pointer && !still && (!waves.length || now - waves[waves.length - 1].start > 2600)) waves.push({ ...idle, start: now })
         while (waves.length && now - waves[0].start > 3200) waves.shift()
-        context.strokeStyle = context.fillStyle = "#141413"
+        context.strokeStyle = context.fillStyle = "#ee2a62"
         context.lineWidth = 2
         context.lineCap = "round"
 
@@ -140,7 +140,7 @@ export default function LabsDemo() {
   }, [study, question])
 
   return (
-    <div className="demo demo-labs">
+    <div className="demo demo-labs panel">
       <div className="labs-area" ref={area} key={study}>
         {study === 0 ? (
           <p className="labs-letters">
@@ -155,8 +155,8 @@ export default function LabsDemo() {
         {study === 0 ? null : <strong>{question}</strong>}
         <p className="demo-hint">{labs.hints[study]}</p>
       </div>
-      <div className="demo-controls">
-        <Choices label={labs.label} options={labs.names} value={study} onChange={setStudy} />
+      <div className="toolbar">
+        <Choices label={labs.label} options={labs.names} value={study} onChange={setStudy} icons={["spark", "cursor", "target"]} />
       </div>
     </div>
   )

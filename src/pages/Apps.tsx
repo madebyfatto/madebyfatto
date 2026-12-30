@@ -1,4 +1,3 @@
-import PageHero from "../components/PageHero"
 import ProductTile from "../components/ProductTile"
 import { useSite } from "../site"
 
@@ -7,7 +6,11 @@ export default function Apps() {
 
   return (
     <>
-      <PageHero name="Apps" title={page.title} intro={page.intro} />
+      <section className="plain-hero" aria-labelledby="page-title">
+        <p className="eyebrow">Fatto Apps</p>
+        <h1 id="page-title" tabIndex={-1}>{page.title}</h1>
+        <p className="lead">{page.intro}</p>
+      </section>
       <div className="tiles">
         <ProductTile id="alvi" full />
         <ProductTile id="zazlo" full />

@@ -3,6 +3,7 @@ import RouteLink from "../components/RouteLink"
 import Statement from "../components/Statement"
 import Visual from "../components/Visual"
 import type { Division } from "../content"
+import BuilderDemo from "../demos/BuilderDemo"
 import { routeLabel } from "../router"
 import { useSite } from "../site"
 
@@ -19,6 +20,7 @@ export default function Home() {
         </h1>
         <p className="lead">{copy.support}</p>
         <RouteLink className="button" to="apps">{copy.cta}</RouteLink>
+        <div className="stage hero-stage"><BuilderDemo /></div>
       </section>
 
       <div className="tiles">
@@ -27,15 +29,16 @@ export default function Home() {
       </div>
 
       <section className="beyond" aria-labelledby="beyond-title">
-        <h2 id="beyond-title" data-reveal>{copy.beyond}</h2>
+        <h2 id="beyond-title">{copy.beyond}</h2>
+        <p className="lead">{copy.beyondIntro}</p>
         <div className="division-grid">
           {divisions.map((division) => (
-            <RouteLink key={division} className="division" to={division}>
+            <RouteLink key={division} className={`division area-${division}`} to={division}>
               <span className="division-copy">
-                <span className="division-name">Fatto {routeLabel(division, copy.aboutLabel)}</span>
+                <span className="eyebrow">Fatto {routeLabel(division, copy.aboutLabel)}</span>
                 <strong>{copy.pages[division].title}</strong>
               </span>
-              <Visual name={division} />
+              <span className="stage"><Visual name={division} /></span>
             </RouteLink>
           ))}
         </div>
@@ -43,7 +46,7 @@ export default function Home() {
 
       <section className="closing" aria-label={copy.aboutLabel}>
         <Statement text={copy.pages.about.intro} />
-        <RouteLink className="text-link" to="about">{copy.aboutLabel}</RouteLink>
+        <RouteLink className="button" to="about">{copy.aboutLabel}</RouteLink>
       </section>
     </>
   )

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import Icon, { type IconName } from "../components/Icon"
 import { useSite } from "../site"
 import { demos } from "./copy"
 
@@ -35,14 +36,43 @@ export function useTween(target: number[], duration = 650) {
   return values
 }
 
-type ChoicesProps = { label: string; options: readonly string[]; value: number | null; onChange: (index: number) => void }
+type ChoicesProps = { label: string; options: readonly string[]; value: number | null; onChange: (index: number) => void; icons?: IconName[] }
 
-export default function Choices({ label, options, value, onChange }: ChoicesProps) {
+/** Joined buttons, for a choice between a few short options. */
+export default function Choices({ label, options, value, onChange, icons }: ChoicesProps) {
   return (
     <div className="choices" role="group" aria-label={label}>
       {options.map((option, index) => (
-        <button key={option} type="button" aria-pressed={value === index} onClick={() => onChange(index)}>{option}</button>
+        <button key={option} type="button" aria-pressed={value === index} onClick={() => onChange(index)}>
+          {icons ? <Icon name={icons[index]} /> : null}{option}
+        </button>
       ))}
+    </div>
+  )
+}
+
+/** A menu that is always open: the current row carries a check. */
+export function Menu({ label, options, value, onChange }: Omit<ChoicesProps, "icons">) {
+  return (
+    <div className="menu-list" role="group" aria-label={label}>
+      {options.map((option, index) => (
+        <button className="row" key={option} type="button" aria-pressed={value === index} onClick={() => onChange(index)}>
+          <span>{option}</span><Icon name="check" /><Icon name="right" />
+        </button>
+      ))}
+    </div>
+  )
+}
+
+type StepperProps = { label: string; text: string; value: number; min: number; max: number; step?: number; onChange: (value: number) => void }
+
+export function Stepper({ label, text, value, min, max, step = 1, onChange }: StepperProps) {
+  const { less, more } = useDemo()
+  return (
+    <div className="stepper" role="group" aria-label={label}>
+      <button type="button" aria-label={`${less}: ${label}`} disabled={value <= min} onClick={() => onChange(value - step)}><Icon name="minus" /></button>
+      <output aria-live="polite">{text}</output>
+      <button type="button" aria-label={`${more}: ${label}`} disabled={value >= max} onClick={() => onChange(value + step)}><Icon name="plus" /></button>
     </div>
   )
 }

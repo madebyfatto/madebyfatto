@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import Icon from "../components/Icon"
 import { useSite } from "../site"
 import Choices, { reducedMotion, useDemo } from "./shared"
 
@@ -55,7 +56,7 @@ export default function MotionDemo() {
   }
 
   return (
-    <div className="demo demo-motion">
+    <div className="demo demo-motion panel">
       <div className="motion-stage" ref={stage} aria-hidden="true">
         <p>
           {words.map((word, index) => {
@@ -77,8 +78,8 @@ export default function MotionDemo() {
           setTime(Number(event.target.value) / 1000)
         }} />
       </div>
-      <div className="demo-controls">
-        <button className="button motion-play" type="button" onClick={play}>{playing ? motion.pause : motion.play}</button>
+      <div className="toolbar">
+        <button className="button motion-play" type="button" onClick={play}><Icon name="play" />{playing ? motion.pause : motion.play}</button>
         <Choices label={motion.label} options={motion.curves} value={curve} onChange={(next) => {
           setCurve(next)
           setTime(0)

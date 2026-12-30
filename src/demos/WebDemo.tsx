@@ -31,7 +31,7 @@ export default function WebDemo() {
   return (
     <div className="demo demo-web">
       <div className="web-stage" ref={box}>
-        <div className={`mini mini-${stage}`} style={{ width: `${width}%` }} aria-hidden="true">
+        <div className={`panel mini mini-${stage}`} style={{ width: `${width}%` }} aria-hidden="true">
           <div className="mini-body">
             <div className="mini-bar"><Logo /><span>Apps</span><span>Web</span><span>Tools</span></div>
             <div className="mini-hero">
@@ -45,7 +45,7 @@ export default function WebDemo() {
           </div>
         </div>
       </div>
-      <div className="demo-controls">
+      <div className="toolbar">
         <Choices label={web.label} options={web.stages} value={stage} onChange={(next) => {
           stop()
           setStage(next)
