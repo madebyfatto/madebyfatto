@@ -13,6 +13,7 @@ export default function Visual({ name }: { name: Division }) {
     return (
       <span className="visual visual-web" aria-hidden="true">
         {(["color", "night"] as const).map((look) => <span className="browser" key={look}><SiteLook look={look} /></span>)}
+        <svg className="visual-cursor" viewBox="0 0 20 24"><path d="M2 2v17l4.6-4.2 3 7 3.4-1.5-3-6.8h6.4z" /></svg>
       </span>
     )
   }

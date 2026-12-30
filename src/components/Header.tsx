@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { locales, type Locale } from "../content"
 import { navRoutes, routeLabel } from "../router"
 import { useSite } from "../site"
@@ -9,9 +9,6 @@ export default function Header({ onLocale }: { onLocale: (locale: Locale) => voi
   const { copy, locale, route } = useSite()
   const [menuOpen, setMenuOpen] = useState(false)
   const [languageOpen, setLanguageOpen] = useState(false)
-  // The backgrounds go from edge to edge, under the header: it takes their tone while they are there.
-  const [over, setOver] = useState(false)
-  const [top, setTop] = useState(true)
   const language = useRef<HTMLDivElement>(null)
   const languageButton = useRef<HTMLButtonElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
@@ -19,21 +16,6 @@ export default function Header({ onLocale }: { onLocale: (locale: Locale) => voi
   useEffect(() => {
     setMenuOpen(false)
     setLanguageOpen(false)
-  }, [route])
-
-  useLayoutEffect(() => {
-    const check = () => {
-      const area = document.querySelector("[data-tone]")
-      setTop(window.scrollY < 6)
-      setOver(!!area && area.getBoundingClientRect().bottom > 30)
-    }
-    check()
-    window.addEventListener("scroll", check, { passive: true })
-    window.addEventListener("resize", check)
-    return () => {
-      window.removeEventListener("scroll", check)
-      window.removeEventListener("resize", check)
-    }
   }, [route])
 
   useEffect(() => {
@@ -90,7 +72,7 @@ export default function Header({ onLocale }: { onLocale: (locale: Locale) => voi
   ))
 
   return (
-    <header className={`header ${over ? "is-over" : ""} ${top ? "is-top" : ""}`}>
+    <header className="header">
       <div className="header-inner">
         <RouteLink className="logo" to="home" aria-label={copy.home} onClick={() => setMenuOpen(false)}>
           <Logo />

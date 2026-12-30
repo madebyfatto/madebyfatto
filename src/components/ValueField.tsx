@@ -76,7 +76,7 @@ export default function ValueField({ value }: { value: number }) {
     let current = chosen.current
 
     const draw = (now: number) => {
-      const time = still ? 6 : now / 1000
+      const time = still ? 6 : now / 2200
       const place = figures[chosen.current]
       if (current !== chosen.current) {
         // Same position on screen, now measured from the place in the next figure.
@@ -98,7 +98,7 @@ export default function ValueField({ value }: { value: number }) {
           block.size = large
         } else {
           // Each block has its own pace, so the figure changes as a flow.
-          const pull = 0.012 + (index % 11) * 0.0022
+          const pull = 0.004 + (index % 11) * 0.0008
           block.vx = (block.vx - block.x * pull) * 0.86
           block.vy = (block.vy - block.y * pull) * 0.86
           block.x += block.vx

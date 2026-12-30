@@ -39,8 +39,6 @@ void main() {
   float ratio = size.x / size.y;
   float scale = size.y / 520.0;
   float quiet = mix(smoothstep(start, start + 0.24, uv.y), smoothstep(start, start + 0.16, uv.x), beside);
-  // Calm behind the header too.
-  quiet *= smoothstep(44.0, 170.0, uv.y * size.y);
   ${material}
   result = vec4(color, 1.0);
 }`

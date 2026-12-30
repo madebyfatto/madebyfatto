@@ -37,6 +37,7 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
     let wide = 1
     const guard = document.createElement("canvas")
     let step = 0
+    let tick = 0
     let frame = 0
     let last = 0
     let visible = false
@@ -103,12 +104,14 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
       const stretch = Math.max(1, Math.min(1.7, (focus.width / focus.height) * 0.86))
       const idle = still
         ? { x: focus.x, y: focus.y }
-        : { x: focus.x + focus.width * (chosen === 1 ? 0.46 : 0.07) * Math.sin(now / 1900), y: focus.y + focus.height * 0.05 * Math.sin(now / 1300) }
+        : { x: focus.x + focus.width * (chosen === 1 ? 0.46 : 0.07) * Math.sin(now / 3800), y: focus.y + focus.height * 0.05 * Math.sin(now / 2900) }
       const goal = pointer ?? idle
       target = { x: target.x + (goal.x - target.x) * 0.12, y: target.y + (goal.y - target.y) * 0.12 }
-      if (chosen === 2 && !pointer && !still && (!waves.length || now - waves[waves.length - 1].start > 2400)) waves.push({ x: idle.x, y: idle.y, start: now })
-      waves = waves.filter((wave) => now - wave.start < 2200)
-      step = (step + 1) % TRAIL
+      if (chosen === 2 && !pointer && !still && (!waves.length || now - waves[waves.length - 1].start > 4600)) waves.push({ x: idle.x, y: idle.y, start: now })
+      waves = waves.filter((wave) => now - wave.start < 3800)
+      // Slow light keeps fewer positions of its path, so it still leaves a trail.
+      tick = (tick + 1) % [3, 2, 1][chosen]
+      if (!tick) step = (step + 1) % TRAIL
 
       for (let index = 0; index < count; index++) {
         const at = index * 4
@@ -127,9 +130,11 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
           // Everyone turns around the same point, each at its own distance.
           const angle = Math.atan2(dy, ox)
           const ring = back ? 0.5 + own[index * 3 + 1] * wide * 0.5 : 0.07 + Math.pow(own[index * 3 + 1], 0.8) * 0.28
-          const orbit = size * ring * (1 + (back ? 0.12 : 0.3) * Math.sin(angle * 3 + now / 1400 + (back ? 3 + ring : ring * 9)))
+          const orbit = size * ring * (1 + (back ? 0.12 : 0.3) * Math.sin(angle * 3 + now / 3400 + (back ? 3 + ring : ring * 9)))
           const pull = Math.max(-1, Math.min(1, (orbit - far) / (size * 0.12)))
-          const pace = size * (0.0085 + seed * 0.0075)
+          // Slow while it turns, faster only to reach the cursor.
+          const chase = back ? 0.8 : 1 + 1.8 * Math.max(0, Math.min(1, (far - orbit) / size - 0.12))
+          const pace = size * (0.0034 + seed * 0.003) * chase
           vx += ((-dy / far + (ox / far) * pull * 1.3) * pace * stretch - vx) * 0.075
           vy += ((ox / far + (dy / far) * pull * 1.3) * pace - vy) * 0.075
         } else {
@@ -143,11 +148,11 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
             vy += ((dy / distance) * 2.6 + (dx / distance) * 3.4) * push
           } else {
             for (const wave of waves) {
-              const age = (now - wave.start) / 2200
+              const age = (now - wave.start) / 3800
               const wx = x - wave.x
               const wy = y - wave.y
               const far = Math.hypot(wx, wy) || 1
-              const hit = Math.exp(-(((far - age * Math.max(size * 1.7, width * 0.95)) / (size * 0.07)) ** 2)) * (1 - age) * size * 0.012
+              const hit = Math.exp(-(((far - age * Math.max(size * 1.7, width * 0.95)) / (size * 0.07)) ** 2)) * (1 - age) * size * 0.0075
               vx += (wx / far) * hit
               vy += (wy / far) * hit
             }
@@ -249,8 +254,12 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
         own = Float32Array.from({ length: count * 3 }, Math.random)
         path = new Float32Array(count * TRAIL * 2)
         for (let index = 0; index < count; index++) {
-          place[index * 4] = Math.random() * width
-          place[index * 4 + 1] = Math.random() * height
+          // It opens already turning, close to where each point belongs.
+          const angle = Math.random() * Math.PI * 2
+          const ring = index >= core ? 0.5 + own[index * 3 + 1] * wide * 0.5 : 0.07 + Math.pow(own[index * 3 + 1], 0.8) * 0.28
+          const far = Math.min(focus.width, focus.height) * ring * (index >= core ? 1 : 1 + 0.3 * Math.sin(angle * 3 + performance.now() / 3400 + ring * 9))
+          place[index * 4] = focus.x + Math.cos(angle) * far * Math.max(1, Math.min(1.7, (focus.width / focus.height) * 0.86))
+          place[index * 4 + 1] = focus.y + Math.sin(angle) * far
           for (let back = 0; back < TRAIL; back++) path.set([place[index * 4], place[index * 4 + 1]], (index * TRAIL + back) * 2)
         }
         target = { x: focus.x, y: focus.y }

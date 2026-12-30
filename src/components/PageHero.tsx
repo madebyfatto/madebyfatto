@@ -16,7 +16,7 @@ export default function PageHero({ name, title, intro, status, demo }: Props) {
   const Demo = demo === "web" ? null : demos[demo]
 
   return (
-    <section className={`page-hero surface area-${demo} ${demo === "web" ? `web-${looks[look]}` : ""}`} data-tone={demo === "motion" || (demo === "web" && looks[look] !== "night") ? "light" : "dark"} aria-labelledby="page-title">
+    <section className={`page-hero surface area-${demo} ${demo === "web" ? `web-${looks[look]}` : ""}`} aria-labelledby="page-title">
       {demo === "labs" ? null : <AreaTexture name={demo} look={look} />}
       <div className="hero-copy">
         <p className="eyebrow">Fatto {name}</p>

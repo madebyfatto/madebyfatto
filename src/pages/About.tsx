@@ -21,13 +21,13 @@ export default function About() {
   // Goes through the values until someone chooses one.
   useEffect(() => {
     if (!auto) return
-    const timer = window.setInterval(() => setValue((current) => (current + 1) % page.items.length), 5200)
+    const timer = window.setInterval(() => setValue((current) => (current + 1) % page.items.length), 8000)
     return () => window.clearInterval(timer)
   }, [auto, page.items.length])
 
   return (
     <>
-      <section className="about surface" data-tone="dark" aria-labelledby="page-title">
+      <section className="about surface" aria-labelledby="page-title">
         <ValueField value={value} />
         <div className="about-top">
           <div className="hero-copy">
