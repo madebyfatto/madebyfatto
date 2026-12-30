@@ -51,19 +51,6 @@ export default function Choices({ label, options, value, onChange, icons }: Choi
   )
 }
 
-/** A menu that is always open: the current row carries a check. */
-export function Menu({ label, options, value, onChange }: Omit<ChoicesProps, "icons">) {
-  return (
-    <div className="menu-list" role="group" aria-label={label}>
-      {options.map((option, index) => (
-        <button className="row" key={option} type="button" aria-pressed={value === index} onClick={() => onChange(index)}>
-          <span>{option}</span><Icon name="check" /><Icon name="right" />
-        </button>
-      ))}
-    </div>
-  )
-}
-
 type StepperProps = { label: string; text: string; value: number; min: number; max: number; step?: number; onChange: (value: number) => void }
 
 export function Stepper({ label, text, value, min, max, step = 1, onChange }: StepperProps) {

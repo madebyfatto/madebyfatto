@@ -6,6 +6,7 @@ export type DemoCopy = {
   goal: { name: string; expense: string; options: [string, string]; month: string; months: string }
   missions: { types: [string, string, string]; list: [string, string][] }
   hand: string
+  draw: string
   tasks: { goal: string; done: string; reward: number; list: [string, string, string, string] }
   web: { looks: [string, string, string]; label: string; screens: [string, string]; screen: string }
   tools: { label: string; rules: [Rule, Rule, Rule]; middle: string; words: (count: number) => string }
@@ -30,6 +31,7 @@ export const demos: Record<Locale, DemoCopy> = {
       ],
     },
     hand: "Toque em uma carta para virar.",
+    draw: "Toque na carta para puxar a próxima.",
     tasks: { goal: "Meta de mesada", done: "Meta alcançada.", reward: 5, list: ["Arrumar a cama", "Regar as plantas", "Guardar os brinquedos", "Ajudar com a louça"] },
     web: { looks: ["Editorial", "Noturno", "Colorido"], label: "Direção visual", screens: ["Computador", "Celular"], screen: "Tela" },
     tools: {
@@ -45,9 +47,9 @@ export const demos: Record<Locale, DemoCopy> = {
     motion: { play: "Reproduzir", pause: "Pausar", label: "Curva de movimento", curves: ["Constante", "Suave", "Com impulso"], timeline: "Linha do tempo" },
     labs: {
       label: "Experimentos",
-      names: ["Peso", "Direção", "Onda"],
-      questions: ["E se as letras reagissem a você?", "E se tudo olhasse para o mesmo ponto?", "E se um toque se espalhasse?"],
-      hints: ["Passe o cursor ou o dedo pelas letras.", "Passe o cursor ou o dedo pela área.", "Clique ou toque em qualquer lugar."],
+      names: ["Direção", "Peso", "Onda"],
+      questions: ["E se tudo olhasse para o mesmo ponto?", "E se as letras reagissem a você?", "E se um toque se espalhasse?"],
+      hints: ["Passe o cursor ou o dedo pela área.", "Passe o cursor ou o dedo pelas letras.", "Clique ou toque em qualquer lugar."],
     },
   },
   "en-US": {
@@ -66,6 +68,7 @@ export const demos: Record<Locale, DemoCopy> = {
       ],
     },
     hand: "Tap a card to turn it over.",
+    draw: "Tap the card to draw the next one.",
     tasks: { goal: "Allowance goal", done: "Goal reached.", reward: 5, list: ["Make the bed", "Water the plants", "Put the toys away", "Help with the dishes"] },
     web: { looks: ["Editorial", "Night", "Colorful"], label: "Art direction", screens: ["Computer", "Phone"], screen: "Screen" },
     tools: {
@@ -81,9 +84,9 @@ export const demos: Record<Locale, DemoCopy> = {
     motion: { play: "Play", pause: "Pause", label: "Motion curve", curves: ["Constant", "Smooth", "With spring"], timeline: "Timeline" },
     labs: {
       label: "Experiments",
-      names: ["Weight", "Direction", "Wave"],
-      questions: ["What if letters reacted to you?", "What if everything looked at one point?", "What if a touch could spread?"],
-      hints: ["Move your cursor or finger over the letters.", "Move your cursor or finger over the area.", "Click or tap anywhere."],
+      names: ["Direction", "Weight", "Wave"],
+      questions: ["What if everything looked at one point?", "What if letters reacted to you?", "What if a touch could spread?"],
+      hints: ["Move your cursor or finger over the area.", "Move your cursor or finger over the letters.", "Click or tap anywhere."],
     },
   },
   "es-ES": {
@@ -102,6 +105,7 @@ export const demos: Record<Locale, DemoCopy> = {
       ],
     },
     hand: "Toca una carta para darle la vuelta.",
+    draw: "Toca la carta para sacar la siguiente.",
     tasks: { goal: "Meta de la paga", done: "Meta alcanzada.", reward: 5, list: ["Hacer la cama", "Regar las plantas", "Guardar los juguetes", "Ayudar con los platos"] },
     web: { looks: ["Editorial", "Nocturno", "Colorido"], label: "Dirección visual", screens: ["Ordenador", "Móvil"], screen: "Pantalla" },
     tools: {
@@ -117,9 +121,9 @@ export const demos: Record<Locale, DemoCopy> = {
     motion: { play: "Reproducir", pause: "Pausar", label: "Curva de movimiento", curves: ["Constante", "Suave", "Con impulso"], timeline: "Línea de tiempo" },
     labs: {
       label: "Experimentos",
-      names: ["Peso", "Dirección", "Onda"],
-      questions: ["¿Y si las letras reaccionaran a ti?", "¿Y si todo mirara al mismo punto?", "¿Y si un toque se propagara?"],
-      hints: ["Pasa el cursor o el dedo por las letras.", "Pasa el cursor o el dedo por el área.", "Haz clic o toca en cualquier lugar."],
+      names: ["Dirección", "Peso", "Onda"],
+      questions: ["¿Y si todo mirara al mismo punto?", "¿Y si las letras reaccionaran a ti?", "¿Y si un toque se propagara?"],
+      hints: ["Pasa el cursor o el dedo por el área.", "Pasa el cursor o el dedo por las letras.", "Haz clic o toca en cualquier lugar."],
     },
   },
   "fr-FR": {
@@ -138,6 +142,7 @@ export const demos: Record<Locale, DemoCopy> = {
       ],
     },
     hand: "Touchez une carte pour la retourner.",
+    draw: "Touchez la carte pour piocher la suivante.",
     tasks: { goal: "Objectif d’argent de poche", done: "Objectif atteint.", reward: 5, list: ["Faire son lit", "Arroser les plantes", "Ranger les jouets", "Aider à la vaisselle"] },
     web: { looks: ["Éditorial", "Nocturne", "Coloré"], label: "Direction visuelle", screens: ["Ordinateur", "Mobile"], screen: "Écran" },
     tools: {
@@ -153,9 +158,9 @@ export const demos: Record<Locale, DemoCopy> = {
     motion: { play: "Lire", pause: "Pause", label: "Courbe de mouvement", curves: ["Constante", "Douce", "Avec élan"], timeline: "Ligne de temps" },
     labs: {
       label: "Expériences",
-      names: ["Poids", "Direction", "Onde"],
-      questions: ["Et si les lettres réagissaient à vous ?", "Et si tout regardait le même point ?", "Et si un geste se propageait ?"],
-      hints: ["Passez le curseur ou le doigt sur les lettres.", "Passez le curseur ou le doigt sur la zone.", "Cliquez ou touchez n’importe où."],
+      names: ["Direction", "Poids", "Onde"],
+      questions: ["Et si tout regardait le même point ?", "Et si les lettres réagissaient à vous ?", "Et si un geste se propageait ?"],
+      hints: ["Passez le curseur ou le doigt sur la zone.", "Passez le curseur ou le doigt sur les lettres.", "Cliquez ou touchez n’importe où."],
     },
   },
   "it-IT": {
@@ -174,6 +179,7 @@ export const demos: Record<Locale, DemoCopy> = {
       ],
     },
     hand: "Tocca una carta per girarla.",
+    draw: "Tocca la carta per pescare la prossima.",
     tasks: { goal: "Obiettivo della paghetta", done: "Obiettivo raggiunto.", reward: 5, list: ["Rifare il letto", "Annaffiare le piante", "Riordinare i giochi", "Aiutare con i piatti"] },
     web: { looks: ["Editoriale", "Notturno", "Colorato"], label: "Direzione visiva", screens: ["Computer", "Telefono"], screen: "Schermo" },
     tools: {
@@ -189,9 +195,9 @@ export const demos: Record<Locale, DemoCopy> = {
     motion: { play: "Riproduci", pause: "Pausa", label: "Curva di movimento", curves: ["Costante", "Morbida", "Con slancio"], timeline: "Linea del tempo" },
     labs: {
       label: "Esperimenti",
-      names: ["Peso", "Direzione", "Onda"],
-      questions: ["E se le lettere reagissero a te?", "E se tutto guardasse lo stesso punto?", "E se un tocco si diffondesse?"],
-      hints: ["Passa il cursore o il dito sulle lettere.", "Passa il cursore o il dito sull’area.", "Fai clic o tocca ovunque."],
+      names: ["Direzione", "Peso", "Onda"],
+      questions: ["E se tutto guardasse lo stesso punto?", "E se le lettere reagissero a te?", "E se un tocco si diffondesse?"],
+      hints: ["Passa il cursore o il dito sull’area.", "Passa il cursore o il dito sulle lettere.", "Fai clic o tocca ovunque."],
     },
   },
 }

@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react"
 import alviLogo from "../assets/alvi-logo-positive.png"
-import zazloIcon from "../assets/zazlo-icon.webp"
+import zazloLogo from "../assets/zazlo-logo-dark-background.webp"
+import AlvinhoLogo from "../components/AlvinhoLogo"
 import AreaTexture from "../components/AreaTexture"
 import RouteLink from "../components/RouteLink"
 import ValueField from "../components/ValueField"
-import { looks } from "../components/SiteLook"
-import WebBackdrop from "../components/WebBackdrop"
 import type { Division } from "../content"
 import { reducedMotion } from "../demos/shared"
 import { routeLabel } from "../router"
@@ -56,14 +55,15 @@ export default function About() {
         <div className="fronts-grid">
           <RouteLink className="front front-apps" to="apps">
             <span className="front-marks" aria-hidden="true">
-              <img src={alviLogo} alt="" width="745" height="334" />
-              <img src={zazloIcon} alt="" width="240" height="240" />
+              <span><img src={alviLogo} alt="" width="745" height="334" /></span>
+              <span><img src={zazloLogo} alt="" width="480" height="225" /></span>
+              <span><AlvinhoLogo /></span>
             </span>
             <span className="front-copy"><strong>Fatto Apps</strong><span>{copy.pages.apps.title}</span></span>
           </RouteLink>
           {divisions.map((division) => (
             <RouteLink key={division} className={`front surface area-${division}`} to={division}>
-              {division === "web" ? <WebBackdrop look={looks[0]} /> : <AreaTexture name={division} />}
+              <AreaTexture name={division} />
               <span className="front-copy"><strong>Fatto {routeLabel(division, copy.aboutLabel)}</strong><span>{copy.pages[division].title}</span></span>
             </RouteLink>
           ))}

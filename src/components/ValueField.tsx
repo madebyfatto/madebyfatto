@@ -72,7 +72,6 @@ export default function ValueField({ value }: { value: number }) {
     })
     let size = { width: 0, height: 0 }
     let center = { x: 0, y: 0, radius: 1 }
-    let pointer: { x: number; y: number } | null = null
     let frame = 0
     let current = chosen.current
 
@@ -102,14 +101,6 @@ export default function ValueField({ value }: { value: number }) {
           const pull = 0.012 + (index % 11) * 0.0022
           block.vx = (block.vx - block.x * pull) * 0.86
           block.vy = (block.vy - block.y * pull) * 0.86
-          if (pointer) {
-            const dx = x + block.x - pointer.x
-            const dy = y + block.y - pointer.y
-            const push = Math.exp(-(dx * dx + dy * dy) * 26) * 0.012
-            const distance = Math.hypot(dx, dy) || 1
-            block.vx += (dx / distance) * push
-            block.vy += (dy / distance) * push
-          }
           block.x += block.vx
           block.y += block.vy
           block.size += (large - block.size) * 0.08
@@ -137,13 +128,6 @@ export default function ValueField({ value }: { value: number }) {
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
       draw(performance.now())
     }
-    const move = (event: PointerEvent) => {
-      const bounds = element.getBoundingClientRect()
-      pointer = { x: (event.clientX - bounds.left - center.x) / center.radius, y: (event.clientY - bounds.top - center.y) / center.radius }
-    }
-    const leave = () => {
-      pointer = null
-    }
 
     if (still) redraw.current = () => draw(0)
     const resize = new ResizeObserver(measure)
@@ -153,14 +137,10 @@ export default function ValueField({ value }: { value: number }) {
       if (entry.isIntersecting && !still) frame = requestAnimationFrame(loop)
     })
     observer.observe(element)
-    area.addEventListener("pointermove", move)
-    area.addEventListener("pointerleave", leave)
     return () => {
       cancelAnimationFrame(frame)
       resize.disconnect()
       observer.disconnect()
-      area.removeEventListener("pointermove", move)
-      area.removeEventListener("pointerleave", leave)
     }
   }, [])
 

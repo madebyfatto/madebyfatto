@@ -1,8 +1,8 @@
 import { useState } from "react"
-import zazloIcon from "../assets/zazlo-icon.webp"
+import zazloLogo from "../assets/zazlo-logo-dark-background.webp"
 import type { ProductId } from "../content"
 import Icon from "../components/Icon"
-import Choices, { Menu, Stepper, useDemo, useMoney, useTween } from "./shared"
+import Choices, { Stepper, useDemo, useMoney, useTween } from "./shared"
 
 const GOAL = 6000
 const MONTHLY = 500
@@ -45,26 +45,20 @@ function GoalDemo() {
   )
 }
 
-/** Zazlo: one mission for each kind of experience. */
-function MissionDemo() {
-  const { missions } = useDemo()
-  const [type, setType] = useState(0)
+/** Zazlo: a deck. Each tap draws another mission. */
+function DeckDemo() {
+  const { missions, draw } = useDemo()
   const [turn, setTurn] = useState(0)
+  const type = turn % 3
 
   return (
     <div className="demo demo-mission">
-      <div className={`cards cards-${type}`}>
+      <button type="button" className={`cards cards-${type}`} onClick={() => setTurn((value) => (value + 1) % 6)}>
         <i aria-hidden="true" />
         <i aria-hidden="true" />
-        <p className="mission" aria-live="polite" key={`${type}-${turn}`}>
-          <small>{missions.types[type]}</small>
-          <span>{missions.list[type][turn % 2]}</span>
-        </p>
-      </div>
-      <Menu label="Zazlo" options={missions.types} value={type} onChange={(next) => {
-        setType(next)
-        setTurn((value) => (next === type ? value + 1 : value))
-      }} />
+        <span className="mission" aria-live="polite" key={turn}>{missions.list[type][Math.floor(turn / 3)]}</span>
+      </button>
+      <p className="demo-hint">{draw}</p>
     </div>
   )
 }
@@ -88,7 +82,7 @@ function HandDemo() {
           <button key={type} type="button" className={`hand-card hand-${index}`} aria-pressed={open === index} onClick={() => turn(index)}>
             <span className="hand-side" key={String(open === index)}>
               <small>{type}</small>
-              {open === index ? <strong>{missions.list[index][turns[index] % 2]}</strong> : <img src={zazloIcon} alt="" width="240" height="240" />}
+              {open === index ? <strong>{missions.list[index][turns[index] % 2]}</strong> : <img src={zazloLogo} alt="" width="480" height="225" />}
             </span>
           </button>
         ))}
@@ -133,7 +127,7 @@ export default function ProductDemo({ id, full }: { id: ProductId; full: boolean
     <div className="stage tile-demo">
       <div className="panel">
         {id === "alvi" ? <GoalDemo />
-          : id === "zazlo" ? (full ? <HandDemo /> : <MissionDemo />)
+          : id === "zazlo" ? (full ? <HandDemo /> : <DeckDemo />)
           : <TasksDemo />}
       </div>
       <p className="demo-note">{note}</p>

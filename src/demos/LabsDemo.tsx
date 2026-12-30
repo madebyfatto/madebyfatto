@@ -3,7 +3,7 @@ import Choices, { reducedMotion, useDemo } from "./shared"
 
 type Point = { x: number; y: number }
 
-/** Three small interaction studies: letters that gain weight, lines that point, a wave that spreads. */
+/** Three small interaction studies: lines that point, letters that gain weight, a wave that spreads. */
 export default function LabsDemo() {
   const { labs } = useDemo()
   const [study, setStudy] = useState(0)
@@ -49,7 +49,7 @@ export default function LabsDemo() {
       const ease = still ? 1 : 0.14
       smooth = smooth ? { x: smooth.x + (target.x - smooth.x) * ease, y: smooth.y + (target.y - smooth.y) * ease } : target
 
-      if (study === 0) {
+      if (study === 1) {
         const reach = Math.max(120, width * 0.2)
         letters.forEach((letter, index) => {
           const distance = Math.hypot(centers[index].x - smooth!.x, centers[index].y - smooth!.y)
@@ -70,7 +70,7 @@ export default function LabsDemo() {
           for (let column = 0; column < columns; column++) {
             const px = (width - (columns - 1) * gap) / 2 + column * gap
             const py = (height - (rows - 1) * gap) / 2 + row * gap
-            if (study === 1) {
+            if (study === 0) {
               const angle = Math.atan2(smooth.y - py, smooth.x - px)
               const near = Math.exp(-((Math.hypot(smooth.x - px, smooth.y - py) / (width * 0.26)) ** 2))
               const half = gap * (0.16 + near * 0.22)
@@ -142,7 +142,7 @@ export default function LabsDemo() {
   return (
     <div className="demo demo-labs panel">
       <div className="labs-area" ref={area} key={study}>
-        {study === 0 ? (
+        {study === 1 ? (
           <p className="labs-letters">
             <span className="sr-only">{question}</span>
             {question.split(" ").map((word, index) => (
@@ -152,11 +152,11 @@ export default function LabsDemo() {
         ) : <canvas ref={canvas} aria-hidden="true" />}
       </div>
       <div className="labs-caption" aria-live="polite">
-        {study === 0 ? null : <strong>{question}</strong>}
+        {study === 1 ? null : <strong>{question}</strong>}
         <p className="demo-hint">{labs.hints[study]}</p>
       </div>
       <div className="toolbar">
-        <Choices label={labs.label} options={labs.names} value={study} onChange={setStudy} icons={["spark", "cursor", "target"]} />
+        <Choices label={labs.label} options={labs.names} value={study} onChange={setStudy} icons={["cursor", "spark", "target"]} />
       </div>
     </div>
   )

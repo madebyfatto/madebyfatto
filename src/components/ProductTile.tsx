@@ -2,6 +2,7 @@ import alviLogo from "../assets/alvi-logo-positive.png"
 import zazloLogo from "../assets/zazlo-logo-dark-background.webp"
 import { trackAnalyticsEvent } from "../analytics"
 import { productInstagram } from "../contact"
+import AlvinhoLogo from "./AlvinhoLogo"
 import Icon from "./Icon"
 import type { ProductId } from "../content"
 import ProductDemo from "../demos/ProductDemos"
@@ -23,7 +24,7 @@ export default function ProductTile({ id, full = false }: { id: ProductId; full?
           ) : id === "zazlo" ? (
             <img className="wordmark-image" src={zazloLogo} alt="Zazlo" width="480" height="225" />
           ) : (
-            <p className="tile-name">{product.name}</p>
+            <AlvinhoLogo />
           )}
           {productInstagram[id] ? (
             <a className="tile-instagram" href={productInstagram[id]} target="_blank" rel="noopener noreferrer" aria-label={`Instagram: ${product.name}`}><Icon name="instagram" /></a>

@@ -45,7 +45,7 @@ export default function Visual({ name }: { name: Division }) {
   return (
     <span className="visual visual-labs" aria-hidden="true">
       {demo.labs.questions.map((question, index) => (
-        <span className="panel" key={question}><Icon name={index === 0 ? "spark" : index === 1 ? "cursor" : "flask"} />{question}</span>
+        <span className="panel" key={question}><Icon name={index === 0 ? "cursor" : index === 1 ? "spark" : "flask"} />{question}</span>
       ))}
     </span>
   )
