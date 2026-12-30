@@ -1,0 +1,7 @@
+# Each page of the site is served by the same app.
+/apps    /index.html 200
+/web     /index.html 200
+/tools   /index.html 200
+/motion  /index.html 200
+/labs    /index.html 200
+/sobre   /index.html 200
