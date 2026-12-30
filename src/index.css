@@ -240,7 +240,7 @@ a.button:hover::after, .text-link:hover::after { translate: 3px 0; }
 .page-hero .demo { height: 100%; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; padding: 8px 12px; }
 .toolbar .choices, .toolbar .button { border-color: transparent; box-shadow: none; }
-.toolbar .choices button { border-radius: 8px; }
+.toolbar .choices button { flex: none; border-radius: 8px; white-space: nowrap; }
 .toolbar .choices button + button { border-left-color: transparent; }
 .panel > .toolbar { padding: 8px 0 0; border: solid var(--line); border-width: 1px 0 0; border-radius: 0; background: none; box-shadow: none; }
 
@@ -498,6 +498,7 @@ input[type="range"]:active { cursor: grabbing; }
 }
 
 @media (max-width: 480px) {
+  .toolbar .choices button { flex: 1; white-space: normal; }
   .choices .icon { display: none; }
 }
 
