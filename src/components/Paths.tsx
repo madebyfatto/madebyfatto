@@ -29,15 +29,10 @@ export default function Paths() {
     let frame = 0
     let last = 0
     let begin = 0
-    let pointer: { x: number; y: number } | null = null
-    let force = 0
-    let near = { x: 0, y: 0 }
 
     const draw = (now: number) => {
       const time = still ? 6 : (now - begin) / 1000
       const drawn = still ? 1 : ease(time / 2.6)
-      force += ((pointer ? 1 : 0) - force) * 0.06
-      if (pointer) near = { x: near.x + (pointer.x - near.x) * 0.1, y: near.y + (pointer.y - near.y) * 0.1 }
       context.clearRect(0, 0, width, height)
       context.strokeStyle = color
       const steps = Math.max(40, Math.round(width / 14))
@@ -55,10 +50,7 @@ export default function Paths() {
           const ribbon = words.bottom + room * (0.5 + 0.3 * Math.sin(x * 6.2 - time * 0.4 + lane * 2.1) + lane * 0.12)
           const top = words.aside ? 0 : words.bottom
           const free = top + (height - top) * (0.45 + lane * 0.9 + own * 0.08 + 0.035 * Math.sin(x * 14 + line * 1.7 + time * 0.5))
-          let y = ribbon * (1 - loose) + free * loose - (words.aside ? rise * height * (0.62 + lane * 0.34) : 0)
-          const dx = x * width - near.x
-          const dy = y - near.y
-          y += Math.sign(dy || 1) * 26 * force * Math.exp(-(dx * dx) / 16000 - (dy * dy) / 5000)
+          const y = ribbon * (1 - loose) + free * loose - (words.aside ? rise * height * (0.62 + lane * 0.34) : 0)
           if (step) context.lineTo(x * width, y)
           else context.moveTo(0, y)
         }
@@ -104,23 +96,10 @@ export default function Paths() {
       if (entry.isIntersecting && !still) frame = requestAnimationFrame(loop)
     })
     observer.observe(element)
-    const move = (event: PointerEvent) => {
-      const bounds = element.getBoundingClientRect()
-      const next = { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
-      if (!pointer) near = next
-      pointer = next
-    }
-    const leave = () => {
-      pointer = null
-    }
-    if (!still) area.addEventListener("pointermove", move)
-    area.addEventListener("pointerleave", leave)
     return () => {
       cancelAnimationFrame(frame)
       resize.disconnect()
       observer.disconnect()
-      area.removeEventListener("pointermove", move)
-      area.removeEventListener("pointerleave", leave)
     }
   }, [])
 

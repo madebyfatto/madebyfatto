@@ -9,6 +9,8 @@ type Wave = { x: number; y: number; start: number }
 /**
  * One swarm of light for the three studies. It follows the cursor, builds the
  * letters of a question or spreads a touch, and flies from one shape to the next.
+ * It fills the whole surface: the swarm gathers in the free space, and the rest of
+ * the light keeps moving around it, always away from the words.
  */
 export default function LabsField({ study = 0, text = "" }: { study?: number; text?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -22,12 +24,18 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
 
   useEffect(() => {
     const element = canvas.current!
+    const area = element.closest<HTMLElement>(".surface")!
     const context = element.getContext("2d")
     if (!context) return
     const still = reducedMotion()
     let width = 0
     let height = 0
     let count = 0
+    // The first points form the figure; the others fill the background.
+    let core = 0
+    let focus = { x: 0, y: 0, width: 0, height: 0 }
+    let wide = 1
+    const guard = document.createElement("canvas")
     let step = 0
     let frame = 0
     let last = 0
@@ -51,9 +59,9 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
         const pen = page.getContext("2d", { willReadFrequently: true })!
         const words = current.current.text.split(" ")
         const font = (size: number) => `700 ${size}px ${getComputedStyle(element).fontFamily}`
-        let size = Math.min(height * 0.62, 260)
+        let size = Math.min(focus.height * 0.62, 260)
         let lines: string[] = []
-        const limit = width * 0.8
+        const limit = focus.width * 0.92
         // The largest size at which the question fits in the area.
         for (; size > 20; size -= 2) {
           pen.font = font(size)
@@ -63,26 +71,26 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
             if (lines.length && pen.measureText(longer).width <= limit) lines[lines.length - 1] = longer
             else lines.push(word)
           }
-          if (lines.length * size * 1.06 <= height * 0.82 && lines.every((line) => pen.measureText(line).width <= limit)) break
+          if (lines.length * size * 1.06 <= focus.height * 0.82 && lines.every((line) => pen.measureText(line).width <= limit)) break
         }
         pen.textAlign = "center"
         pen.textBaseline = "middle"
-        lines.forEach((line, index) => pen.fillText(line, width / 2, height / 2 + (index - (lines.length - 1) / 2) * size * 1.06))
+        lines.forEach((line, index) => pen.fillText(line, focus.x, focus.y + (index - (lines.length - 1) / 2) * size * 1.06))
         const ink = pen.getImageData(0, 0, width, height).data
         const spots: number[] = []
         for (let y = 0; y < height; y += 2) for (let x = 0; x < width; x += 2) if (ink[(y * width + x) * 4 + 3] > 130) spots.push(x, y)
         const amount = spots.length / 2
-        for (let index = 0; index < count && amount; index++) {
-          const spot = Math.floor(((index + own[index * 3]) / count) * amount) * 2
+        for (let index = 0; index < core && amount; index++) {
+          const spot = Math.floor(((index + own[index * 3]) / core) * amount) * 2
           home[index * 2] = spots[spot] + own[index * 3 + 1]
           home[index * 2 + 1] = spots[spot + 1] + own[index * 3 + 2]
         }
       } else {
         for (let index = 0; index < count; index++) {
-          const radius = Math.sqrt((index + 0.5) / count)
+          const radius = index < core ? Math.sqrt((index + 0.5) / core) : Math.sqrt(1 + ((index - core) / (count - core)) * (wide * wide - 1))
           const angle = index * 2.399963
-          home[index * 2] = width / 2 + Math.cos(angle) * radius * width * 0.42
-          home[index * 2 + 1] = height / 2 + Math.sin(angle) * radius * height * 0.42
+          home[index * 2] = focus.x + Math.cos(angle) * radius * focus.width * 0.46
+          home[index * 2 + 1] = focus.y + Math.sin(angle) * radius * focus.height * 0.46
         }
       }
       if (still) for (let index = 0; index < 160; index++) move(4000 + index * 16)
@@ -91,11 +99,11 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
 
     const move = (now: number) => {
       const { study: chosen } = current.current
-      const size = Math.min(width, height)
-      const stretch = Math.max(1, Math.min(1.7, (width / height) * 0.86))
+      const size = Math.min(focus.width, focus.height)
+      const stretch = Math.max(1, Math.min(1.7, (focus.width / focus.height) * 0.86))
       const idle = still
-        ? { x: width / 2, y: height / 2 }
-        : { x: width * (0.5 + (chosen === 1 ? 0.42 : 0.07) * Math.sin(now / 1900)), y: height * (0.5 + 0.05 * Math.sin(now / 1300)) }
+        ? { x: focus.x, y: focus.y }
+        : { x: focus.x + focus.width * (chosen === 1 ? 0.46 : 0.07) * Math.sin(now / 1900), y: focus.y + focus.height * 0.05 * Math.sin(now / 1300) }
       const goal = pointer ?? idle
       target = { x: target.x + (goal.x - target.x) * 0.12, y: target.y + (goal.y - target.y) * 0.12 }
       if (chosen === 2 && !pointer && !still && (!waves.length || now - waves[waves.length - 1].start > 2400)) waves.push({ x: idle.x, y: idle.y, start: now })
@@ -109,16 +117,17 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
         let vx = place[at + 2]
         let vy = place[at + 3]
         const seed = own[index * 3]
-        const dx = x - target.x
-        const dy = y - target.y
+        const back = index >= core
+        const dx = x - (back ? focus.x : target.x)
+        const dy = y - (back ? focus.y : target.y)
         const distance = Math.hypot(dx, dy) || 1
-        if (chosen === 0) {
+        if (chosen === 0 || (back && chosen === 1)) {
           const ox = dx / stretch
           const far = Math.hypot(ox, dy) || 1
           // Everyone turns around the same point, each at its own distance.
           const angle = Math.atan2(dy, ox)
-          const wide = 0.07 + Math.pow(own[index * 3 + 1], 0.8) * 0.28
-          const orbit = size * wide * (1 + 0.3 * Math.sin(angle * 3 + now / 1400 + wide * 9))
+          const ring = back ? 0.5 + own[index * 3 + 1] * wide * 0.5 : 0.07 + Math.pow(own[index * 3 + 1], 0.8) * 0.28
+          const orbit = size * ring * (1 + (back ? 0.12 : 0.3) * Math.sin(angle * 3 + now / 1400 + (back ? 3 + ring : ring * 9)))
           const pull = Math.max(-1, Math.min(1, (orbit - far) / (size * 0.12)))
           const pace = size * (0.0085 + seed * 0.0075)
           vx += ((-dy / far + (ox / far) * pull * 1.3) * pace * stretch - vx) * 0.075
@@ -138,7 +147,7 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
               const wx = x - wave.x
               const wy = y - wave.y
               const far = Math.hypot(wx, wy) || 1
-              const hit = Math.exp(-(((far - age * width * 0.95) / (size * 0.07)) ** 2)) * (1 - age) * size * 0.012
+              const hit = Math.exp(-(((far - age * Math.max(size * 1.7, width * 0.95)) / (size * 0.07)) ** 2)) * (1 - age) * size * 0.012
               vx += (wx / far) * hit
               vy += (wy / far) * hit
             }
@@ -162,17 +171,19 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
       context.clearRect(0, 0, width, height)
       context.globalCompositeOperation = "lighter"
       context.lineCap = "round"
-      const group = Math.ceil(count / shades.length)
+      const group = Math.ceil(core / shades.length)
       for (let shade = 0; shade < shades.length; shade++) {
         context.strokeStyle = shades[shade]
         // A faint path behind each point, and a bright head.
-        for (const [length, line, alpha] of [[TRAIL - 1, 1.1, 0.34], [2, chosen === 1 ? 3.4 : 2, 0.9]]) {
+        for (const [length, line, alpha, from, to] of [[TRAIL - 1, 1.1, 0.34, 0, core], [2, chosen === 1 ? 3.4 : chosen === 2 ? 2.6 : 2, 0.9, 0, core], [TRAIL - 1, chosen === 2 ? 2.6 : 1.5, chosen === 2 ? 0.55 : 0.4, core, count]]) {
           context.beginPath()
-          for (let index = 0; index < count; index++) {
-            const color = chosen === 0
+          for (let index = from; index < to; index++) {
+            const color = index >= core
+              ? 2 + (index % 4)
+              : chosen === 0
               ? Math.min(shades.length - 1, Math.floor(own[index * 3 + 1] * shades.length))
               : chosen === 1
-                ? Math.max(0, Math.min(shades.length - 1, Math.floor((home[index * 2] / width - 0.08) * 1.19 * shades.length)))
+                ? Math.max(0, Math.min(shades.length - 1, Math.floor(((home[index * 2] - focus.x) / focus.width + 0.46) * 1.09 * shades.length)))
                 : Math.floor(index / group)
             if (color !== shade) continue
             for (let back = 0; back <= length; back++) {
@@ -187,6 +198,9 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
         }
       }
       context.globalAlpha = 1
+      // The light goes out softly behind the words.
+      context.globalCompositeOperation = "destination-out"
+      context.drawImage(guard, 0, 0, width, height)
     }
 
     const loop = (now: number) => {
@@ -205,9 +219,31 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
       element.width = width * density
       element.height = height * density
       context.setTransform(density, 0, 0, density, 0, 0)
-      const amount = Math.round(Math.max(520, Math.min(2000, (width * height) / 150)))
+      const bounds = element.getBoundingClientRect()
+      const inside = (part: Element) => {
+        const rect = part.getBoundingClientRect()
+        return { left: rect.left - bounds.left, top: rect.top - bounds.top, right: rect.right - bounds.left, bottom: rect.bottom - bounds.top }
+      }
+      const words = Array.from(area.querySelectorAll(".hero-copy > *, .labs-caption > *, .division-copy > *, .front-copy > *"), inside)
+      const stage = area.querySelector(".labs-area")
+      const low = Math.max(0, ...words.map((word) => word.bottom))
+      const free = stage ? inside(stage) : { left: 0, right: width, top: low, bottom: height }
+      focus = { x: (free.left + free.right) / 2, y: (free.top + free.bottom) / 2, width: free.right - free.left, height: free.bottom - free.top }
+      wide = Math.hypot(Math.max(focus.x, width - focus.x) / (focus.width * 0.46), Math.max(focus.y, height - focus.y) / (focus.height * 0.46))
+      guard.width = Math.ceil(width / 2)
+      guard.height = Math.ceil(height / 2)
+      const shade = guard.getContext("2d")!
+      shade.scale(0.5, 0.5)
+      // Only the blurred shadow lands on the canvas: the shape itself stays outside.
+      shade.shadowColor = "rgb(0 0 0 / 92%)"
+      shade.shadowBlur = 12
+      shade.shadowOffsetX = width
+      for (const word of words) shade.fillRect(word.left - 12 - width * 2, word.top - 8, word.right - word.left + 24, word.bottom - word.top + 16)
+      const figure = Math.round(Math.max(420, Math.min(1900, (focus.width * focus.height) / 130)))
+      const amount = figure + Math.round(Math.min(1500, (width * height) / (stage ? 560 : 1100)))
       if (amount !== count) {
         count = amount
+        core = figure
         place = new Float32Array(count * 4)
         home = new Float32Array(count * 2)
         own = Float32Array.from({ length: count * 3 }, Math.random)
@@ -217,7 +253,7 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
           place[index * 4 + 1] = Math.random() * height
           for (let back = 0; back < TRAIL; back++) path.set([place[index * 4], place[index * 4 + 1]], (index * TRAIL + back) * 2)
         }
-        target = { x: width / 2, y: height / 2 }
+        target = { x: focus.x, y: focus.y }
       }
       settle()
     }
@@ -228,6 +264,7 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
       pointer = { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
     }
     const press = (event: PointerEvent) => {
+      if ((event.target as Element).closest(".toolbar")) return
       locate(event)
       if (current.current.study === 2 && !still) waves.push({ ...pointer!, start: performance.now() })
     }
@@ -237,6 +274,8 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
 
     const resize = new ResizeObserver(measure)
     resize.observe(element)
+    // The words change size with the font, the study and the language.
+    for (const part of area.querySelectorAll(".hero-copy, .labs-caption, .division-copy, .front-copy")) resize.observe(part)
     document.fonts.ready.then(settle)
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
@@ -244,16 +283,16 @@ export default function LabsField({ study = 0, text = "" }: { study?: number; te
       if (visible && !still) frame = requestAnimationFrame(loop)
     })
     observer.observe(element)
-    if (!still) element.addEventListener("pointermove", locate)
-    element.addEventListener("pointerdown", press)
-    element.addEventListener("pointerleave", leave)
+    if (!still) area.addEventListener("pointermove", locate)
+    area.addEventListener("pointerdown", press)
+    area.addEventListener("pointerleave", leave)
     return () => {
       cancelAnimationFrame(frame)
       resize.disconnect()
       observer.disconnect()
-      element.removeEventListener("pointermove", locate)
-      element.removeEventListener("pointerdown", press)
-      element.removeEventListener("pointerleave", leave)
+      area.removeEventListener("pointermove", locate)
+      area.removeEventListener("pointerdown", press)
+      area.removeEventListener("pointerleave", leave)
     }
   }, [])
 

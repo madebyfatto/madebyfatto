@@ -12,7 +12,8 @@ export default function LabsDemo() {
 
   return (
     <div className="demo demo-labs">
-      <div className="labs-area"><LabsField study={study} text={letters} /></div>
+      <div className="labs-area" />
+      <LabsField study={study} text={letters} />
       <div className="labs-caption" aria-live="polite">
         <strong>{question}</strong>
         <p className="demo-hint">{labs.hints[study]}</p>

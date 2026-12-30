@@ -236,8 +236,9 @@ main { overflow-x: clip; }
 .hero-copy .lead { margin-top: 16px; }
 .hero-copy .badge { width: fit-content; margin-top: 20px; }
 .page-hero .stage { min-height: clamp(480px, 41vw, 560px); overflow: visible; }
-.plain-hero { display: flex; max-width: var(--wide); flex-direction: column; align-items: center; margin: 0 auto; padding: clamp(48px, 5vw, 76px) var(--side) clamp(32px, 3.4vw, 48px); text-align: center; }
+.plain-hero { position: relative; isolation: isolate; display: flex; max-width: var(--wide); flex-direction: column; align-items: center; margin: 0 auto; padding: clamp(48px, 5vw, 76px) var(--side) clamp(84px, 7vw, 108px); text-align: center; }
 .plain-hero h1 { max-width: 15em; margin-top: 12px; }
+.meadow { position: absolute; z-index: -1; bottom: 0; left: 50%; width: 100vw; height: 100%; translate: -50% 0; -webkit-mask: linear-gradient(#000 72%, transparent); mask: linear-gradient(#000 72%, transparent); }
 .plain-hero .lead { margin-top: 16px; text-wrap: balance; }
 
 /* Products */
@@ -253,11 +254,11 @@ main { overflow-x: clip; }
 .tile-copy .text-link { margin: 6px 0 -10px; }
 .tile-demo { min-height: 474px; align-content: center; gap: 14px; padding: clamp(14px, 2vw, 28px) clamp(12px, 2vw, 28px) 14px; }
 .tile-demo > .panel { width: 100%; max-width: 480px; padding: clamp(14px, 1.5vw, 20px); }
-.badge { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; font-family: "Albert Sans", ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; line-height: 1.5; gap: 7px; white-space: nowrap; }
 /* Yellow: in progress. The Alvinho, still an idea, has an empty dot. */
-.badge::before { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #f5b400; content: ""; animation: pulse 2.4s ease-out infinite; }
+.badge::before { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #ffc800; content: ""; animation: signal 2.4s ease-out infinite; }
 .tile-alvinho .badge::before { box-sizing: border-box; border: 1.5px solid #b98a00; background: none; animation: none; }
-@keyframes pulse { from { box-shadow: 0 0 0 0 rgb(245 180 0 / 50%); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+@keyframes signal { from { box-shadow: 0 0 0 0 rgb(255 200 0 / 60%); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
 .tile-instagram { display: grid; width: 40px; height: 40px; margin: 0 -4px 0 auto; place-items: center; color: var(--ink); transition: color 180ms ease; }
 .tile-instagram:hover { color: var(--accent); }
 .tile-instagram .icon { width: 21px; height: 21px; }
@@ -474,10 +475,10 @@ input[type="range"]:active { cursor: grabbing; }
 
 .demo-labs .toolbar { align-self: center; }
 .demo-labs .labs-caption .demo-hint { color: var(--muted); }
-.labs-area { position: relative; min-height: 300px; flex: 1; }
-.labs-field { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
-.labs-area .labs-field { inset: -52px -56px -10px; width: calc(100% + 112px); height: calc(100% + 62px); }
-.surface > .labs-field { z-index: -1; cursor: inherit; inset: 30% 0 0; height: 70%; }
+.labs-area { min-height: 300px; flex: 1; }
+.labs-field { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+.page-hero.area-labs .stage { position: static; }
+.page-hero.area-labs { touch-action: pan-y; cursor: crosshair; }
 .labs-caption { display: grid; gap: 4px; text-align: center; }
 .labs-caption strong { font-size: 19px; letter-spacing: -0.025em; line-height: 1.2; text-wrap: balance; }
 
@@ -608,7 +609,6 @@ input[type="range"]:active { cursor: grabbing; }
 @keyframes fill { from { color: var(--faint); } to { color: var(--ink); } }
 
 @media (max-width: 1020px) {
-  .labs-area .labs-field { inset: -14px -20px -10px; width: calc(100% + 40px); height: calc(100% + 24px); }
   .about { min-height: 0; }
   .about-top { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 32px; }
   .about-figure { height: min(74vw, 460px); margin: 20px 0; }
@@ -654,7 +654,6 @@ input[type="range"]:active { cursor: grabbing; }
   .about-values button { padding: 14px 0; }
   .fronts-grid { gap: 12px; }
   .front { min-height: 190px; padding: 18px; }
-  .front > .labs-field { top: 48%; height: 52%; }
   .tile-alvinho::before { top: auto; bottom: -150px; left: 50%; width: 560px; translate: -50% 0; }
 }
 
