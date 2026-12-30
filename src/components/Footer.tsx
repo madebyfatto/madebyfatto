@@ -12,7 +12,7 @@ export default function Footer({ onCookies }: { onCookies: () => void }) {
         <p className="footer-line">{copy.footer}</p>
         <nav aria-label="Fatto">
           {navRoutes.map((item) => (
-            <RouteLink key={item} to={item}>{routeLabel(item, copy.aboutLabel)}</RouteLink>
+            <RouteLink key={item} to={item}>{routeLabel(item, copy.aboutLabel, copy.homeLabel)}</RouteLink>
           ))}
           <a href={instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
           {email ? <a href={`mailto:${email}`}>{email}</a> : null}

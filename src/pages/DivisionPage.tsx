@@ -1,9 +1,8 @@
 import type { IconName } from "../components/Icon"
 import ItemList from "../components/ItemList"
 import PageHero from "../components/PageHero"
-import RouteLink from "../components/RouteLink"
 import type { Division } from "../content"
-import { navRoutes, routeLabel } from "../router"
+import { routeLabel } from "../router"
 import { useSite } from "../site"
 
 const icons: Record<Division, IconName[]> = {
@@ -16,7 +15,6 @@ const icons: Record<Division, IconName[]> = {
 export default function DivisionPage({ division }: { division: Division }) {
   const { copy } = useSite()
   const page = copy.pages[division]
-  const next = navRoutes[navRoutes.indexOf(division) + 1]
 
   return (
     <>
@@ -30,10 +28,6 @@ export default function DivisionPage({ division }: { division: Division }) {
       <section className={`items area-${division}`}>
         <ItemList items={page.items} icons={icons[division]} />
       </section>
-      <RouteLink className="next" to={next}>
-        <span>{copy.next}</span>
-        <strong>{next === "about" ? copy.aboutLabel : `Fatto ${routeLabel(next, copy.aboutLabel)}`}</strong>
-      </RouteLink>
     </>
   )
 }

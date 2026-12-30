@@ -3,20 +3,10 @@ import { reducedMotion } from "../demos/shared"
 
 /** Materials drawn live by the graphics card. `quiet` is 0 on the text and 1 away from it. */
 const materials = {
-  web: `
-    vec2 p = vec2(uv.x * ratio, uv.y) * scale;
-    vec2 pull = (uv - pointer) * vec2(ratio, 1.0);
-    p += pull * 0.35 * exp(-dot(pull, pull) * 7.0);
-    float wave = sin(p.x * 1.5 + p.y * 1.1 + time * 0.22 + 1.4 * sin(p.y * 1.5 - time * 0.17 + p.x * 0.7));
-    float fold = sin(wave * 2.5 + p.x * 1.7 - p.y * 1.5 + time * 0.12);
-    vec3 color = mix(vec3(0.03, 0.10, 0.62), vec3(0.10, 0.36, 1.0), smoothstep(-1.0, 1.0, fold));
-    color += vec3(0.35, 0.62, 1.0) * pow(1.0 - abs(fold - 0.25) / 1.25, 9.0) * 0.75;
-    color += vec3(0.75, 0.45, 1.0) * pow(max(0.0, wave), 7.0) * 0.22;
-    color = mix(vec3(0.05, 0.16, 0.74), color, 0.12 + 0.88 * quiet);`,
   motion: `
     vec2 p = vec2(uv.x * ratio, uv.y);
     float field = 0.5 + 0.28 * sin(p.x * 1.3 + time * 0.16 + sin(p.y * 2.1 - time * 0.11)) + 0.22 * sin(p.y * 2.6 - p.x * 0.9 - time * 0.2);
-    vec3 color = mix(vec3(1.0, 0.62, 0.24), vec3(1.0, 0.30, 0.20), smoothstep(0.1, 0.65, field));
+    vec3 color = mix(vec3(1.0, 0.66, 0.30), vec3(1.0, 0.33, 0.20), smoothstep(0.1, 0.65, field));
     color = mix(color, vec3(0.93, 0.13, 0.45), smoothstep(0.5, 1.0, field));
     vec2 near = (uv - pointer) * vec2(ratio, 1.0);
     float y = p.y + 0.13 * sin(p.x * 2.3 - time * 0.35) + 0.07 * sin(p.x * 4.9 + time * 0.22 + p.y * 3.0) + 0.06 * exp(-dot(near, near) * 12.0);
@@ -25,18 +15,20 @@ const materials = {
     float line = 1.0 - smoothstep(0.0, 1.4 * fwidth(rows), abs(fract(rows) - 0.5) - 0.02);
     float run = fract(p.x * 0.45 - time * (0.07 + 0.05 * fract(sin(row * 12.99) * 43758.5)) + fract(sin(row * 78.2) * 43758.5));
     color = mix(color, vec3(1.0, 0.93, 0.80), line * (0.3 + 0.7 * pow(run, 3.0)));
-    color = mix(vec3(1.0, 0.90, 0.79), color, quiet);`,
+    vec3 calm = mix(vec3(1.0, 0.80, 0.55), vec3(1.0, 0.64, 0.34), smoothstep(0.2, 0.8, field));
+    calm = mix(calm, vec3(1.0, 0.95, 0.86), line * (0.3 + 0.6 * pow(run, 3.0)));
+    color = mix(calm, color, quiet);`,
   labs: `
     vec2 cell = floor(uv * size / 5.0);
     vec2 q = cell * 5.0 / size.y;
     vec2 near = q - vec2(pointer.x * ratio, pointer.y);
     float field = 0.42 + 0.26 * sin(q.x * 3.1 + time * 0.32 + 1.6 * sin(q.y * 2.4 - time * 0.21)) + 0.2 * sin(q.y * 4.3 - q.x * 2.0 + time * 0.27);
-    field = (field + 0.7 * exp(-dot(near, near) * 16.0)) * quiet;
+    field = (field + 0.7 * exp(-dot(near, near) * 16.0)) * mix(0.62, 1.0, quiet);
     float limit = (bayer(cell) + 0.5) / 64.0;
     vec3 dot = mix(vec3(0.98, 0.30, 0.52), vec3(0.62, 0.42, 0.98), smoothstep(0.1, 0.9, uv.x + 0.25 * sin(q.y * 3.0 + time * 0.2)));
     vec2 inside = fract(uv * size / 5.0);
     float square = step(inside.x, 0.8) * step(inside.y, 0.8);
-    vec3 color = mix(vec3(1.0, 0.945, 0.96), dot, step(limit, field * 0.92) * square * 0.86);`,
+    vec3 color = mix(vec3(1.0, 0.945, 0.96), dot, step(limit, field * 0.92) * square * mix(0.34, 0.86, quiet));`,
 }
 
 const vertex = `#version 300 es
@@ -121,7 +113,7 @@ export default function LiveTexture({ name }: { name: keyof typeof materials }) 
       draw(now)
     }
     const resize = new ResizeObserver(() => {
-      density = Math.min(name === "web" ? 1 : 2, window.devicePixelRatio)
+      density = Math.min(2, window.devicePixelRatio)
       element.width = Math.round(element.clientWidth * density)
       element.height = Math.round(element.clientHeight * density)
       gl.viewport(0, 0, element.width, element.height)
@@ -130,7 +122,7 @@ export default function LiveTexture({ name }: { name: keyof typeof materials }) 
       // The material starts where the text ends: to its right on wide screens, below it on the others.
       const beside = area.matches(".page-hero") && window.innerWidth > 1020
       const bounds = area.getBoundingClientRect()
-      const text = area.querySelector(".hero-copy, .division-copy")!.getBoundingClientRect()
+      const text = area.querySelector(".hero-copy, .division-copy, .front-copy")!.getBoundingClientRect()
       gl.uniform1f(places.beside, beside ? 1 : 0)
       gl.uniform1f(places.start, beside ? (text.right - bounds.left) / bounds.width - 0.03 : (text.bottom - bounds.top) / bounds.height)
       draw(performance.now())

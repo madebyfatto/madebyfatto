@@ -4,9 +4,8 @@ type Rule = { name: string; before: string; after: string }
 export type DemoCopy = {
   note: string; restart: string; less: string; more: string; currency: string
   goal: { name: string; expense: string; options: [string, string]; month: string; months: string }
-  ledger: { hint: string; left: string; income: number; entries: [string, number][] }
   missions: { types: [string, string, string]; list: [string, string][] }
-  circle: { invite: string; result: (people: number, pairs: number) => string }
+  hand: string
   tasks: { goal: string; done: string; reward: number; list: [string, string, string, string] }
   web: { looks: [string, string, string]; label: string; screens: [string, string]; screen: string }
   tools: { label: string; rules: [Rule, Rule, Rule]; middle: string; words: (count: number) => string }
@@ -22,7 +21,6 @@ export const demos: Record<Locale, DemoCopy> = {
     restart: "Recomeçar",
     currency: "BRL",
     goal: { name: "Viagem", expense: "Despesa inesperada", options: ["Manter o valor", "Manter o prazo"], month: "por mês", months: "meses" },
-    ledger: { hint: "Toque para incluir ou retirar.", left: "Sobra no mês", income: 4000, entries: [["Aluguel", 1800], ["Mercado", 700], ["Transporte", 300], ["Lazer", 400]] },
     missions: {
       types: ["Desafio", "Descoberta", "Colaboração"],
       list: [
@@ -31,7 +29,7 @@ export const demos: Record<Locale, DemoCopy> = {
         ["Montem a trilha da noite, uma música por pessoa.", "Criem um brinde novo, uma palavra de cada um."],
       ],
     },
-    circle: { invite: "Convidar alguém", result: (people, pairs) => `${people} pessoas, ${pairs} ${pairs === 1 ? "encontro possível" : "encontros possíveis"}` },
+    hand: "Toque em uma carta para virar.",
     tasks: { goal: "Meta de mesada", done: "Meta alcançada.", reward: 5, list: ["Arrumar a cama", "Regar as plantas", "Guardar os brinquedos", "Ajudar com a louça"] },
     web: { looks: ["Editorial", "Noturno", "Colorido"], label: "Direção visual", screens: ["Computador", "Celular"], screen: "Tela" },
     tools: {
@@ -59,7 +57,6 @@ export const demos: Record<Locale, DemoCopy> = {
     restart: "Start over",
     currency: "USD",
     goal: { name: "Trip", expense: "Unexpected expense", options: ["Keep the amount", "Keep the date"], month: "per month", months: "months" },
-    ledger: { hint: "Tap to include or remove.", left: "Left this month", income: 4000, entries: [["Rent", 1800], ["Groceries", 700], ["Transport", 300], ["Leisure", 400]] },
     missions: {
       types: ["Challenge", "Discovery", "Teamwork"],
       list: [
@@ -68,7 +65,7 @@ export const demos: Record<Locale, DemoCopy> = {
         ["Build tonight’s playlist, one song per person.", "Invent a new toast, one word from each of you."],
       ],
     },
-    circle: { invite: "Invite someone", result: (people, pairs) => `${people} people, ${pairs} possible ${pairs === 1 ? "encounter" : "encounters"}` },
+    hand: "Tap a card to turn it over.",
     tasks: { goal: "Allowance goal", done: "Goal reached.", reward: 5, list: ["Make the bed", "Water the plants", "Put the toys away", "Help with the dishes"] },
     web: { looks: ["Editorial", "Night", "Colorful"], label: "Art direction", screens: ["Computer", "Phone"], screen: "Screen" },
     tools: {
@@ -96,7 +93,6 @@ export const demos: Record<Locale, DemoCopy> = {
     restart: "Empezar de nuevo",
     currency: "EUR",
     goal: { name: "Viaje", expense: "Gasto inesperado", options: ["Mantener el importe", "Mantener el plazo"], month: "al mes", months: "meses" },
-    ledger: { hint: "Toca para incluir o quitar.", left: "Queda este mes", income: 4000, entries: [["Alquiler", 1800], ["Compra", 700], ["Transporte", 300], ["Ocio", 400]] },
     missions: {
       types: ["Desafío", "Descubrimiento", "Colaboración"],
       list: [
@@ -105,7 +101,7 @@ export const demos: Record<Locale, DemoCopy> = {
         ["Cread la música de la noche, una canción por persona.", "Inventad un brindis nuevo, una palabra de cada uno."],
       ],
     },
-    circle: { invite: "Invitar a alguien", result: (people, pairs) => `${people} personas, ${pairs} ${pairs === 1 ? "encuentro posible" : "encuentros posibles"}` },
+    hand: "Toca una carta para darle la vuelta.",
     tasks: { goal: "Meta de la paga", done: "Meta alcanzada.", reward: 5, list: ["Hacer la cama", "Regar las plantas", "Guardar los juguetes", "Ayudar con los platos"] },
     web: { looks: ["Editorial", "Nocturno", "Colorido"], label: "Dirección visual", screens: ["Ordenador", "Móvil"], screen: "Pantalla" },
     tools: {
@@ -133,7 +129,6 @@ export const demos: Record<Locale, DemoCopy> = {
     restart: "Recommencer",
     currency: "EUR",
     goal: { name: "Voyage", expense: "Dépense imprévue", options: ["Garder le montant", "Garder l’échéance"], month: "par mois", months: "mois" },
-    ledger: { hint: "Touchez pour ajouter ou retirer.", left: "Reste ce mois-ci", income: 4000, entries: [["Loyer", 1800], ["Courses", 700], ["Transport", 300], ["Loisirs", 400]] },
     missions: {
       types: ["Défi", "Découverte", "Collaboration"],
       list: [
@@ -142,7 +137,7 @@ export const demos: Record<Locale, DemoCopy> = {
         ["Composez la playlist du soir, une chanson par personne.", "Inventez un nouveau toast, un mot chacun."],
       ],
     },
-    circle: { invite: "Inviter quelqu’un", result: (people, pairs) => `${people} personnes, ${pairs} ${pairs === 1 ? "rencontre possible" : "rencontres possibles"}` },
+    hand: "Touchez une carte pour la retourner.",
     tasks: { goal: "Objectif d’argent de poche", done: "Objectif atteint.", reward: 5, list: ["Faire son lit", "Arroser les plantes", "Ranger les jouets", "Aider à la vaisselle"] },
     web: { looks: ["Éditorial", "Nocturne", "Coloré"], label: "Direction visuelle", screens: ["Ordinateur", "Mobile"], screen: "Écran" },
     tools: {
@@ -170,7 +165,6 @@ export const demos: Record<Locale, DemoCopy> = {
     restart: "Ricomincia",
     currency: "EUR",
     goal: { name: "Viaggio", expense: "Spesa imprevista", options: ["Mantieni l’importo", "Mantieni la scadenza"], month: "al mese", months: "mesi" },
-    ledger: { hint: "Tocca per includere o togliere.", left: "Resta questo mese", income: 4000, entries: [["Affitto", 1800], ["Spesa", 700], ["Trasporti", 300], ["Svago", 400]] },
     missions: {
       types: ["Sfida", "Scoperta", "Collaborazione"],
       list: [
@@ -179,7 +173,7 @@ export const demos: Record<Locale, DemoCopy> = {
         ["Create la playlist della serata, una canzone a testa.", "Inventate un brindisi nuovo, una parola ciascuno."],
       ],
     },
-    circle: { invite: "Invita qualcuno", result: (people, pairs) => `${people} persone, ${pairs} ${pairs === 1 ? "incontro possibile" : "incontri possibili"}` },
+    hand: "Tocca una carta per girarla.",
     tasks: { goal: "Obiettivo della paghetta", done: "Obiettivo raggiunto.", reward: 5, list: ["Rifare il letto", "Annaffiare le piante", "Riordinare i giochi", "Aiutare con i piatti"] },
     web: { looks: ["Editoriale", "Notturno", "Colorato"], label: "Direzione visiva", screens: ["Computer", "Telefono"], screen: "Schermo" },
     tools: {

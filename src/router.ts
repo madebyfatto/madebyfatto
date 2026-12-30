@@ -12,7 +12,7 @@ export const paths: Record<Route, string> = {
   about: "/sobre",
 }
 
-export const navRoutes: Exclude<Route, "home">[] = ["apps", "web", "tools", "motion", "labs", "about"]
+export const navRoutes: Route[] = ["home", "apps", "web", "tools", "motion", "labs", "about"]
 
 export function getRoute(): Route {
   // Links to the previous one-page site used these anchors.
@@ -23,7 +23,8 @@ export function getRoute(): Route {
   return (Object.keys(paths) as Route[]).find((route) => paths[route] === path) ?? "home"
 }
 
-export function routeLabel(route: Exclude<Route, "home">, aboutLabel: string) {
+export function routeLabel(route: Route, aboutLabel: string, homeLabel = "Home") {
+  if (route === "home") return homeLabel
   if (route === "about") return aboutLabel
   return route.charAt(0).toUpperCase() + route.slice(1)
 }

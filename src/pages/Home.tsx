@@ -1,4 +1,5 @@
 import AreaTexture from "../components/AreaTexture"
+import WebBackdrop from "../components/WebBackdrop"
 import ProductTile from "../components/ProductTile"
 import RouteLink from "../components/RouteLink"
 import Statement from "../components/Statement"
@@ -32,7 +33,7 @@ export default function Home() {
         <div className="division-grid">
           {divisions.map((division) => (
             <RouteLink key={division} className={`division surface area-${division}`} to={division}>
-              <AreaTexture name={division} />
+              {division === "web" ? <WebBackdrop look="editorial" /> : <AreaTexture name={division} />}
               <span className="division-copy">
                 <span className="eyebrow">Fatto {routeLabel(division, copy.aboutLabel)}</span>
                 <strong>{copy.pages[division].title}</strong>
@@ -45,7 +46,6 @@ export default function Home() {
 
       <section className="closing" aria-label={copy.aboutLabel}>
         <Statement text={copy.pages.about.intro} />
-        <RouteLink className="button" to="about">{copy.aboutLabel}</RouteLink>
       </section>
     </>
   )

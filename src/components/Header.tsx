@@ -52,7 +52,7 @@ export default function Header({ onLocale }: { onLocale: (locale: Locale) => voi
 
   const links = navRoutes.map((item) => (
     <RouteLink key={item} to={item} onClick={() => setMenuOpen(false)}>
-      {routeLabel(item, copy.aboutLabel)}
+      {routeLabel(item, copy.aboutLabel, copy.homeLabel)}
     </RouteLink>
   ))
   const languageOptions = locales.map((item) => (

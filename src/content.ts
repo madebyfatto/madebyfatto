@@ -4,7 +4,7 @@ export type ProductId = "alvi" | "zazlo" | "alvinho"
 type Item = { title: string; text: string }
 type Page = { title: string; intro: string; items: Item[]; note?: string }
 export type Copy = {
-  support: string; more: string; beyond: string; beyondIntro: string; preparing: string; next: string; values: string
+  support: string; more: string; beyond: string; beyondIntro: string; preparing: string; values: string; whatWeDo: string; homeLabel: string
   language: string; nav: string; skip: string; home: string; aboutLabel: string; studio: string; cta: string
   openMenu: string; closeMenu: string; hero: [string, string]; footer: string
   products: { id: ProductId; name: string; tagline: string; description: string; status: string; example: string }[]
@@ -27,7 +27,8 @@ export const content: Record<Locale, Copy> = {
     beyond: "Além dos aplicativos.",
     beyondIntro: "Outras formas de construir com a Fatto.",
     preparing: "Em preparação",
-    next: "A seguir",
+    whatWeDo: "O que fazemos.",
+    homeLabel: "Home",
     values: "No que acreditamos.",
     language: "Selecionar idioma",
     nav: "Navegação principal",
@@ -57,7 +58,7 @@ export const content: Record<Locale, Copy> = {
         name: "Zazlo",
         tagline: "Encontros que viram histórias.",
         description: "Um jogo social que transforma encontros presenciais em experiências de desafios, descobertas e colaboração.",
-        status: "Conceito testado",
+        status: "Em desenvolvimento",
         example: "Organize uma partida, convide os amigos e participe de missões ao longo do encontro."
       },
       {
@@ -209,7 +210,8 @@ export const content: Record<Locale, Copy> = {
     beyond: "Beyond apps.",
     beyondIntro: "Other ways to build with Fatto.",
     preparing: "In preparation",
-    next: "Up next",
+    whatWeDo: "What we do.",
+    homeLabel: "Home",
     values: "What we believe.",
     language: "Select language",
     nav: "Main navigation",
@@ -239,7 +241,7 @@ export const content: Record<Locale, Copy> = {
         name: "Zazlo",
         tagline: "Meetups that become stories.",
         description: "A social game that turns in-person gatherings into shared challenges and discoveries.",
-        status: "Concept tested",
+        status: "In development",
         example: "Start a game, invite friends and complete missions throughout the gathering."
       },
       {
@@ -391,7 +393,8 @@ export const content: Record<Locale, Copy> = {
     beyond: "Más allá de las aplicaciones.",
     beyondIntro: "Otras formas de construir con Fatto.",
     preparing: "En preparación",
-    next: "A continuación",
+    whatWeDo: "Lo que hacemos.",
+    homeLabel: "Inicio",
     values: "En lo que creemos.",
     language: "Seleccionar idioma",
     nav: "Navegación principal",
@@ -421,7 +424,7 @@ export const content: Record<Locale, Copy> = {
         name: "Zazlo",
         tagline: "Encuentros que se convierten en historias.",
         description: "Un juego social de retos y descubrimientos para reuniones presenciales.",
-        status: "Concepto probado",
+        status: "En desarrollo",
         example: "Organiza una partida, invita a tus amigos y completa misiones."
       },
       {
@@ -573,7 +576,8 @@ export const content: Record<Locale, Copy> = {
     beyond: "Au-delà des applications.",
     beyondIntro: "D’autres façons de construire avec Fatto.",
     preparing: "En préparation",
-    next: "À suivre",
+    whatWeDo: "Ce que nous faisons.",
+    homeLabel: "Accueil",
     values: "Ce en quoi nous croyons.",
     language: "Choisir la langue",
     nav: "Navigation principale",
@@ -603,7 +607,7 @@ export const content: Record<Locale, Copy> = {
         name: "Zazlo",
         tagline: "Des rencontres qui deviennent des histoires.",
         description: "Un jeu social de défis et de découvertes pour des rencontres en personne.",
-        status: "Concept testé",
+        status: "En développement",
         example: "Organisez une partie, invitez vos amis et accomplissez des missions."
       },
       {
@@ -755,7 +759,8 @@ export const content: Record<Locale, Copy> = {
     beyond: "Oltre le app.",
     beyondIntro: "Altri modi di costruire con Fatto.",
     preparing: "In preparazione",
-    next: "A seguire",
+    whatWeDo: "Cosa facciamo.",
+    homeLabel: "Home",
     values: "In cosa crediamo.",
     language: "Seleziona la lingua",
     nav: "Navigazione principale",
@@ -785,7 +790,7 @@ export const content: Record<Locale, Copy> = {
         name: "Zazlo",
         tagline: "Incontri che diventano storie.",
         description: "Un gioco sociale di sfide e scoperte per incontri dal vivo.",
-        status: "Concetto testato",
+        status: "In sviluppo",
         example: "Organizza una partita, invita gli amici e completa missioni."
       },
       {

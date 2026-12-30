@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { flushSync } from "react-dom"
 import { applyAnalyticsConsent, getStoredConsent, saveConsent, trackAnalyticsEvent, trackPageView } from "./analytics"
 import Consent from "./components/Consent"
 import Footer from "./components/Footer"
 import Header from "./components/Header"
 import { content, type Locale } from "./content"
+import { reducedMotion } from "./demos/shared"
 import About from "./pages/About"
 import Apps from "./pages/Apps"
 import DivisionPage from "./pages/DivisionPage"
@@ -23,6 +25,12 @@ function getStoredLocale(): Locale {
   }
 }
 
+/** One page leaves and the next one rises into its place. */
+function changePage(update: () => void) {
+  if (document.startViewTransition && !reducedMotion()) document.startViewTransition(update)
+  else update()
+}
+
 export default function App() {
   const [locale, setLocale] = useState<Locale>(getStoredLocale)
   const [route, setRoute] = useState<Route>(getRoute)
@@ -33,10 +41,18 @@ export default function App() {
 
   const navigate = useCallback((next: Route, hash = "") => {
     const url = paths[next] + hash
-    if (window.location.pathname + window.location.hash !== url) window.history.pushState(null, "", url)
+    const samePage = window.location.pathname === paths[next]
+    if (window.location.pathname + window.location.hash !== url) {
+      // Going back returns to the same point of the page.
+      window.history.replaceState({ scroll: window.scrollY }, "")
+      window.history.pushState(null, "", url)
+    }
+    if (samePage) return window.scrollTo({ top: 0, behavior: reducedMotion() ? "instant" : "smooth" })
     navigated.current = true
-    setRoute(next)
-    window.scrollTo({ top: 0, behavior: "instant" })
+    changePage(() => {
+      flushSync(() => setRoute(next))
+      if (!hash) window.scrollTo({ top: 0, behavior: "instant" })
+    })
   }, [])
 
   const changeLocale = (next: Locale) => {
@@ -56,7 +72,11 @@ export default function App() {
   }
 
   useEffect(() => {
-    const onPopState = () => setRoute(getRoute())
+    window.history.scrollRestoration = "manual"
+    const onPopState = (event: PopStateEvent) => changePage(() => {
+      flushSync(() => setRoute(getRoute()))
+      window.scrollTo({ top: event.state?.scroll ?? 0, behavior: "instant" })
+    })
     window.addEventListener("popstate", onPopState)
     return () => window.removeEventListener("popstate", onPopState)
   }, [])

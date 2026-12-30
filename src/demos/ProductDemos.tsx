@@ -1,4 +1,5 @@
 import { useState } from "react"
+import zazloIcon from "../assets/zazlo-icon.webp"
 import type { ProductId } from "../content"
 import Icon from "../components/Icon"
 import Choices, { Menu, Stepper, useDemo, useMoney, useTween } from "./shared"
@@ -44,35 +45,6 @@ function GoalDemo() {
   )
 }
 
-/** Alvi: what is left of the month as entries are switched on and off. */
-function LedgerDemo() {
-  const { ledger } = useDemo()
-  const money = useMoney()
-  const [active, setActive] = useState([true, true, true, false])
-  const left = ledger.income - ledger.entries.reduce((sum, [, value], index) => sum + (active[index] ? value : 0), 0)
-  const [shown] = useTween([left])
-
-  return (
-    <div className="demo demo-ledger">
-      <div className="demo-head">
-        <p className="panel-title">{ledger.left}</p>
-        <div className="demo-figures" aria-live="polite"><p><strong>{money(Math.round(shown))}</strong></p></div>
-      </div>
-      <div className="ledger-bar" aria-hidden="true">
-        {ledger.entries.map(([name, value], index) => <i key={name} style={{ width: `${active[index] ? (value / ledger.income) * 100 : 0}%` }} />)}
-      </div>
-      <div className="ledger-list" role="group" aria-label={ledger.hint}>
-        {ledger.entries.map(([name, value], index) => (
-          <button key={name} type="button" aria-pressed={active[index]} onClick={() => setActive((list) => list.map((on, item) => (item === index ? !on : on)))}>
-            <span>{name}</span><span>{money(value)}</span><Icon name="check" />
-          </button>
-        ))}
-      </div>
-      <p className="demo-hint">{ledger.hint}</p>
-    </div>
-  )
-}
-
 /** Zazlo: one mission for each kind of experience. */
 function MissionDemo() {
   const { missions } = useDemo()
@@ -97,30 +69,31 @@ function MissionDemo() {
   )
 }
 
-/** Zazlo: every new guest adds a possible encounter with everyone already there. */
-function CircleDemo() {
-  const demo = useDemo()
-  const [people, setPeople] = useState(3)
-  const points = Array.from({ length: people }, (_, index) => {
-    const angle = (index / people) * Math.PI * 2 - Math.PI / 2
-    return [200 + Math.cos(angle) * 158, 200 + Math.sin(angle) * 158]
-  }).flat()
-  // New guests enter from the center of the circle.
-  const shown = useTween([...points, ...Array.from({ length: 16 - points.length }, () => 200)])
-  const at = (index: number) => [shown[index * 2], shown[index * 2 + 1]]
-  const pairs = Array.from({ length: people }, (_, a) => Array.from({ length: a }, (_, b) => [a, b])).flat()
+/** Zazlo: a hand of cards, one for each kind of experience. Each one turns over to show a mission. */
+function HandDemo() {
+  const { missions, hand } = useDemo()
+  const [open, setOpen] = useState<number | null>(1)
+  // Each time a card opens, it brings another mission.
+  const [turns, setTurns] = useState([0, 0, 0])
+
+  const turn = (index: number) => {
+    if (open !== index) setTurns((list) => list.map((count, item) => (item === index ? count + 1 : count)))
+    setOpen(open === index ? null : index)
+  }
 
   return (
-    <div className="demo demo-circle">
-      <svg viewBox="0 0 400 400" aria-hidden="true">
-        {pairs.map(([a, b]) => <line key={`${a}-${b}`} x1={at(a)[0]} y1={at(a)[1]} x2={at(b)[0]} y2={at(b)[1]} />)}
-        {Array.from({ length: people }, (_, index) => <circle key={index} cx={at(index)[0]} cy={at(index)[1]} r="19" />)}
-      </svg>
-      <p className="demo-result" aria-live="polite">{demo.circle.result(people, pairs.length)}</p>
-      <div className="setting">
-        <span>{demo.circle.invite}</span>
-        <Stepper label={demo.circle.invite} text={String(people)} value={people} min={2} max={8} onChange={setPeople} />
+    <div className="demo demo-hand">
+      <div className="hand">
+        {missions.types.map((type, index) => (
+          <button key={type} type="button" className={`hand-card hand-${index}`} aria-pressed={open === index} onClick={() => turn(index)}>
+            <span className="hand-side" key={String(open === index)}>
+              <small>{type}</small>
+              {open === index ? <strong>{missions.list[index][turns[index] % 2]}</strong> : <img src={zazloIcon} alt="" width="240" height="240" />}
+            </span>
+          </button>
+        ))}
       </div>
+      <p className="demo-hint">{hand}</p>
     </div>
   )
 }
@@ -159,8 +132,8 @@ export default function ProductDemo({ id, full }: { id: ProductId; full: boolean
   return (
     <div className="stage tile-demo">
       <div className="panel">
-        {id === "alvi" ? (full ? <LedgerDemo /> : <GoalDemo />)
-          : id === "zazlo" ? (full ? <CircleDemo /> : <MissionDemo />)
+        {id === "alvi" ? <GoalDemo />
+          : id === "zazlo" ? (full ? <HandDemo /> : <MissionDemo />)
           : <TasksDemo />}
       </div>
       <p className="demo-note">{note}</p>

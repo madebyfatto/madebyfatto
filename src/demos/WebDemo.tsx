@@ -3,20 +3,20 @@ import SiteLook, { looks } from "../components/SiteLook"
 import Choices, { reducedMotion, useDemo } from "./shared"
 
 /** The same page in three art directions, on a computer or on a phone. */
-export default function WebDemo() {
+export default function WebDemo({ look, onLook }: { look: number; onLook: (look: number) => void }) {
   const { web } = useDemo()
-  const [look, setLook] = useState(0)
   const [previous, setPrevious] = useState(0)
   const [screen, setScreen] = useState(0)
+  const [moving, setMoving] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const timer = useRef(0)
-  const current = useRef(0)
+  const current = useRef(look)
 
   const show = (next: number) => {
     if (next === current.current) return
     setPrevious(current.current)
     current.current = next
-    setLook(next)
+    onLook(next)
   }
 
   // Goes through the directions until someone chooses one.
@@ -41,7 +41,7 @@ export default function WebDemo() {
   return (
     <div className="demo demo-web" ref={box}>
       <div className="web-stage">
-        <div className={`browser ${screen ? "is-phone" : ""}`} aria-hidden="true">
+        <div className={`browser ${screen ? "is-phone" : ""} ${moving ? "is-moving" : ""}`} aria-hidden="true">
           <div className="browser-bar"><i /><i /><i /></div>
           <div className="browser-page">
             <SiteLook look={looks[previous]} />
@@ -56,7 +56,11 @@ export default function WebDemo() {
         }} />
         <Choices label={web.screen} options={web.screens} value={screen} onChange={(next) => {
           stop()
+          if (next === screen) return
+          // The words leave while the window changes size, and come back already in place.
+          setMoving(true)
           setScreen(next)
+          window.setTimeout(() => setMoving(false), reducedMotion() ? 0 : 620)
         }} />
       </div>
     </div>

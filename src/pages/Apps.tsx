@@ -11,7 +11,7 @@ export default function Apps() {
         <h1 id="page-title" tabIndex={-1}>{page.title}</h1>
         <p className="lead">{page.intro}</p>
       </section>
-      <div className="tiles">
+      <div className="tiles is-rows">
         <ProductTile id="alvi" full />
         <ProductTile id="zazlo" full />
         <ProductTile id="alvinho" full />
