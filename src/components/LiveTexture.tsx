@@ -18,17 +18,6 @@ const materials = {
     vec3 calm = mix(vec3(1.0, 0.80, 0.55), vec3(1.0, 0.64, 0.34), smoothstep(0.2, 0.8, field));
     calm = mix(calm, vec3(1.0, 0.95, 0.86), line * (0.3 + 0.6 * pow(run, 3.0)));
     color = mix(calm, color, quiet);`,
-  // Labs: colors that mix slowly, with no drawing, so only the experiment stands out.
-  labs: `
-    vec2 p = vec2(uv.x * ratio, uv.y);
-    p += 0.16 * vec2(sin(p.y * 2.3 + time * 0.23), sin(p.x * 1.7 - time * 0.19));
-    float side = clamp(uv.x + 0.22 * sin(p.y * 2.0 - time * 0.17), 0.0, 1.0);
-    vec3 color = mix(vec3(0.60, 0.04, 0.40), vec3(0.36, 0.10, 0.86), smoothstep(0.05, 0.95, side));
-    float glow = 0.5 + 0.5 * sin(p.x * 1.5 - p.y * 1.9 + time * 0.21);
-    color = mix(color, vec3(0.93, 0.13, 0.45), smoothstep(0.45, 1.0, glow) * mix(0.35, 0.75, quiet));
-    float deep = 0.5 + 0.5 * sin(p.x * 1.1 + p.y * 2.2 - time * 0.16 + 2.0);
-    color = mix(color, vec3(0.22, 0.10, 0.72), smoothstep(0.55, 1.0, deep) * 0.7);
-    color += (hash(gl_FragCoord.xy) - 0.5) / 140.0;`,
 }
 
 const vertex = `#version 300 es
@@ -44,7 +33,6 @@ uniform float density;
 uniform float beside;
 uniform float start;
 out vec4 result;
-float hash(vec2 cell) { return fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453); }
 void main() {
   vec2 uv = gl_FragCoord.xy / density / size;
   uv.y = 1.0 - uv.y;

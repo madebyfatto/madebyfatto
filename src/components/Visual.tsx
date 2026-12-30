@@ -42,11 +42,6 @@ export default function Visual({ name }: { name: Division }) {
     )
   }
 
-  return (
-    <span className="visual visual-labs" aria-hidden="true">
-      {demo.labs.questions.map((question, index) => (
-        <span className="panel" key={question}><Icon name={index === 0 ? "cursor" : index === 1 ? "spark" : "flask"} />{question}</span>
-      ))}
-    </span>
-  )
+  // Labs shows its own experiment, which fills the tile.
+  return null
 }

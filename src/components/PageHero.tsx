@@ -17,7 +17,7 @@ export default function PageHero({ name, title, intro, status, demo }: Props) {
 
   return (
     <section className={`page-hero surface area-${demo} ${demo === "web" ? `web-${looks[look]}` : ""}`} aria-labelledby="page-title">
-      <AreaTexture name={demo} look={look} />
+      {demo === "labs" ? null : <AreaTexture name={demo} look={look} />}
       <div className="hero-copy">
         <p className="eyebrow">Fatto {name}</p>
         <h1 id="page-title" tabIndex={-1}>{title}</h1>

@@ -1,4 +1,5 @@
 import AreaTexture from "../components/AreaTexture"
+import Paths from "../components/Paths"
 import ProductTile from "../components/ProductTile"
 import RouteLink from "../components/RouteLink"
 import Statement from "../components/Statement"
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <>
       <section className="hero" aria-labelledby="page-title">
+        <Paths />
         <h1 id="page-title" tabIndex={-1}>
           <span>{copy.hero[0]}</span> <span className="hero-built">{copy.hero[1]}</span>
         </h1>

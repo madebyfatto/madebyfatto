@@ -1,5 +1,6 @@
 import type { Division } from "../content"
 import CodeTexture from "./CodeTexture"
+import LabsField from "./LabsField"
 import LiveTexture from "./LiveTexture"
 import { looks } from "./SiteLook"
 import WebBackdrop from "./WebBackdrop"
@@ -8,5 +9,6 @@ import WebBackdrop from "./WebBackdrop"
 export default function AreaTexture({ name, look = 0 }: { name: Division; look?: number }) {
   if (name === "tools") return <CodeTexture />
   if (name === "web") return <WebBackdrop look={looks[look]} />
+  if (name === "labs") return <LabsField />
   return <LiveTexture name={name} />
 }
