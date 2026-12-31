@@ -1,13 +1,11 @@
-import { useEffect, useState } from "react"
 import alviIcon from "../assets/alvi-mark.png"
 import zazloIcon from "../assets/zazlo-icon.webp"
 import AlvinhoIcon from "../components/AlvinhoIcon"
 import AreaTexture from "../components/AreaTexture"
 import Drawing from "../components/Drawing"
 import RouteLink from "../components/RouteLink"
-import ValueField from "../components/ValueField"
+import ValueFigure from "../components/ValueFigure"
 import type { Division } from "../content"
-import { reducedMotion } from "../demos/shared"
 import { routeLabel } from "../router"
 import { useSite } from "../site"
 
@@ -16,15 +14,6 @@ const divisions: Division[] = ["web", "tools", "motion", "labs"]
 export default function About() {
   const { copy } = useSite()
   const page = copy.pages.about
-  const [value, setValue] = useState(0)
-  const [auto, setAuto] = useState(() => !reducedMotion())
-
-  // Goes through the values until someone chooses one.
-  useEffect(() => {
-    if (!auto) return
-    const timer = window.setInterval(() => setValue((current) => (current + 1) % page.items.length), 8000)
-    return () => window.clearInterval(timer)
-  }, [auto, page.items.length])
 
   return (
     <>
@@ -35,23 +24,17 @@ export default function About() {
         <p className="lead">{page.intro}</p>
       </section>
 
-      <div className="tiles is-rows">
-        <section className="about surface" aria-label={copy.values}>
-          <ValueField value={value} />
-          <div className="about-figure" data-figure />
-          <div className="about-values" role="group" aria-label={copy.values}>
-            {page.items.map((item, index) => (
-              <button key={item.title} type="button" className={auto ? "is-auto" : undefined} aria-pressed={index === value} onClick={() => {
-                setAuto(false)
-                setValue(index)
-              }}>
-                <strong>{item.title}</strong>
-                <span>{item.text}</span>
-              </button>
-            ))}
-          </div>
-        </section>
-      </div>
+      <section className="values" aria-label={copy.values}>
+        {page.items.map((item, index) => (
+          <article key={item.title} className="value">
+            <ValueFigure index={index} />
+            <div>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+            </div>
+          </article>
+        ))}
+      </section>
 
       <section className="fronts" aria-labelledby="fronts-title">
         <h2 id="fronts-title">{copy.whatWeDo}</h2>
