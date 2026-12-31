@@ -9,7 +9,7 @@
     "image": "/.figma/make/social-image.png"
   },
   "accessibility": {
-    "addBypassLinks": true,
+    "addBypassLinks": false,
     "ignoreReducedMotion": false
   }
 }

@@ -1,0 +1,48 @@
+import type { Division } from "../content"
+import { useDemo } from "../demos/shared"
+import { useSite } from "../site"
+import Icon from "./Icon"
+import SiteLook from "./SiteLook"
+
+/** One small piece of interface per area, shown on the Home. */
+export default function Visual({ name }: { name: Division }) {
+  const { copy } = useSite()
+  const demo = useDemo()
+
+  if (name === "web") {
+    return (
+      <span className="visual visual-web" aria-hidden="true">
+        {(["color", "night"] as const).map((look) => <span className="browser" key={look}><SiteLook look={look} /></span>)}
+        <svg className="visual-cursor" viewBox="0 0 20 24"><path d="M2 2v17l4.6-4.2 3 7 3.4-1.5-3-6.8h6.4z" /></svg>
+      </span>
+    )
+  }
+
+  if (name === "tools") {
+    return (
+      <span className="visual visual-tools panel" aria-hidden="true">
+        {copy.pages.tools.items.map((item) => (
+          <span className="row" key={item.title}><span>{item.title}</span><Icon name="check" /><Icon name="right" /></span>
+        ))}
+      </span>
+    )
+  }
+
+  if (name === "motion") {
+    return (
+      <span className="visual visual-motion panel" aria-hidden="true">
+        <svg viewBox="0 0 320 170">
+          <path className="grid-line" d="M20 20H300M20 63H300M20 107H300M20 150H300M20 20V150M113 20V150M207 20V150M300 20V150" />
+          <path className="handle" d="M20 150H160M300 20H160" />
+          <path className="curve" d="M20 150C160 150 160 20 300 20" />
+          <circle className="handle-end" cx="160" cy="150" r="5" />
+          <circle className="handle-end" cx="160" cy="20" r="5" />
+          <circle className="motion-dot" r="9" />
+        </svg>
+      </span>
+    )
+  }
+
+  // Labs shows its own experiment, which fills the tile.
+  return null
+}
