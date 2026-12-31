@@ -1,11 +1,13 @@
+import { useEffect, useState } from "react"
 import alviIcon from "../assets/alvi-mark.png"
 import zazloIcon from "../assets/zazlo-icon.webp"
 import AlvinhoIcon from "../components/AlvinhoIcon"
 import AreaTexture from "../components/AreaTexture"
 import Drawing from "../components/Drawing"
 import RouteLink from "../components/RouteLink"
-import ValueFigure from "../components/ValueFigure"
+import ValueField from "../components/ValueField"
 import type { Division } from "../content"
+import { reducedMotion } from "../demos/shared"
 import { routeLabel } from "../router"
 import { useSite } from "../site"
 
@@ -14,6 +16,15 @@ const divisions: Division[] = ["web", "tools", "motion", "labs"]
 export default function About() {
   const { copy } = useSite()
   const page = copy.pages.about
+  const [value, setValue] = useState(0)
+  const [auto, setAuto] = useState(() => !reducedMotion())
+
+  // Goes through the values until someone chooses one.
+  useEffect(() => {
+    if (!auto) return
+    const timer = window.setInterval(() => setValue((current) => (current + 1) % page.items.length), 8000)
+    return () => window.clearInterval(timer)
+  }, [auto, page.items.length])
 
   return (
     <>
@@ -25,15 +36,19 @@ export default function About() {
       </section>
 
       <section className="values" aria-label={copy.values}>
-        {page.items.map((item, index) => (
-          <article key={item.title} className="value">
-            <ValueFigure index={index} />
-            <div>
-              <h2>{item.title}</h2>
-              <p>{item.text}</p>
-            </div>
-          </article>
-        ))}
+        <div className="value-list" role="group" aria-label={copy.values}>
+          {page.items.map((item, index) => (
+            <button key={item.title} type="button" aria-pressed={index === value} onClick={() => {
+              setAuto(false)
+              setValue(index)
+            }}>
+              <strong>{item.title}</strong>
+              <span className="value-text"><span>{item.text}</span></span>
+            </button>
+          ))}
+        </div>
+        <div className="value-figure" data-figure />
+        <ValueField value={value} />
       </section>
 
       <section className="fronts" aria-labelledby="fronts-title">
