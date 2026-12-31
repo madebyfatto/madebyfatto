@@ -3,6 +3,7 @@ import alviIcon from "../assets/alvi-mark.png"
 import zazloIcon from "../assets/zazlo-icon.webp"
 import AlvinhoIcon from "../components/AlvinhoIcon"
 import AreaTexture from "../components/AreaTexture"
+import Drawing from "../components/Drawing"
 import RouteLink from "../components/RouteLink"
 import ValueField from "../components/ValueField"
 import type { Division } from "../content"
@@ -27,28 +28,30 @@ export default function About() {
 
   return (
     <>
-      <section className="about surface" aria-labelledby="page-title">
-        <ValueField value={value} />
-        <div className="about-top">
-          <div className="hero-copy">
-            <p className="eyebrow">{copy.aboutLabel}</p>
-            <h1 id="page-title" tabIndex={-1}>{page.title}</h1>
-            <p className="lead">{page.intro}</p>
-          </div>
-          <div className="about-figure" data-figure />
-        </div>
-        <div className="about-values" role="group" aria-label={copy.values}>
-          {page.items.map((item, index) => (
-            <button key={item.title} type="button" className={auto ? "is-auto" : undefined} aria-pressed={index === value} onClick={() => {
-              setAuto(false)
-              setValue(index)
-            }}>
-              <strong>{item.title}</strong>
-              <span>{item.text}</span>
-            </button>
-          ))}
-        </div>
+      <section className="plain-hero area-about" aria-labelledby="page-title">
+        <Drawing name="about" />
+        <p className="eyebrow">{copy.aboutLabel}</p>
+        <h1 id="page-title" tabIndex={-1}>{page.title}</h1>
+        <p className="lead">{page.intro}</p>
       </section>
+
+      <div className="tiles is-rows">
+        <section className="about surface" aria-label={copy.values}>
+          <ValueField value={value} />
+          <div className="about-figure" data-figure />
+          <div className="about-values" role="group" aria-label={copy.values}>
+            {page.items.map((item, index) => (
+              <button key={item.title} type="button" className={auto ? "is-auto" : undefined} aria-pressed={index === value} onClick={() => {
+                setAuto(false)
+                setValue(index)
+              }}>
+                <strong>{item.title}</strong>
+                <span>{item.text}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
 
       <section className="fronts" aria-labelledby="fronts-title">
         <h2 id="fronts-title">{copy.whatWeDo}</h2>

@@ -30,7 +30,6 @@ uniform vec2 size;
 uniform vec2 pointer;
 uniform float time;
 uniform float density;
-uniform float beside;
 uniform float start;
 out vec4 result;
 void main() {
@@ -38,7 +37,7 @@ void main() {
   uv.y = 1.0 - uv.y;
   float ratio = size.x / size.y;
   float scale = size.y / 520.0;
-  float quiet = mix(smoothstep(start, start + 0.24, uv.y), smoothstep(start, start + 0.16, uv.x), beside);
+  float quiet = smoothstep(start, start + 0.24, uv.y);
   ${material}
   result = vec4(color, 1.0);
 }`
@@ -68,7 +67,7 @@ export default function LiveTexture({ name }: { name: keyof typeof materials }) 
     gl.enableVertexAttribArray(gl.getAttribLocation(program, "corner"))
     gl.vertexAttribPointer(gl.getAttribLocation(program, "corner"), 2, gl.FLOAT, false, 0, 0)
     const uniform = (key: string) => gl.getUniformLocation(program, key)
-    const places = { size: uniform("size"), pointer: uniform("pointer"), time: uniform("time"), density: uniform("density"), beside: uniform("beside"), start: uniform("start") }
+    const places = { size: uniform("size"), pointer: uniform("pointer"), time: uniform("time"), density: uniform("density"), start: uniform("start") }
 
     const still = reducedMotion()
     // Where the light rests while there is no cursor.
@@ -98,18 +97,11 @@ export default function LiveTexture({ name }: { name: keyof typeof materials }) 
       gl.viewport(0, 0, element.width, element.height)
       gl.uniform2f(places.size, element.clientWidth, element.clientHeight)
       gl.uniform1f(places.density, density)
-      // The material starts where the text ends: to its right on wide screens, below it on the others.
-      const beside = area.matches(".page-hero") && window.innerWidth > 1020
+      // The material starts where the text ends: below it.
       const bounds = area.getBoundingClientRect()
-      const parts = Array.from(area.querySelectorAll(".hero-copy, .division-copy, .front-copy, .eyebrow, h1, .lead"), (part) => part.getBoundingClientRect())
-      const text = {
-        left: Math.min(...parts.map((part) => part.left)),
-        right: Math.max(...parts.map((part) => part.right)),
-        top: Math.min(...parts.map((part) => part.top)),
-        bottom: Math.max(...parts.map((part) => part.bottom)),
-      }
-      gl.uniform1f(places.beside, beside ? 1 : 0)
-      gl.uniform1f(places.start, beside ? (text.right - bounds.left) / bounds.width - 0.03 : (text.bottom - bounds.top) / bounds.height)
+      const parts = Array.from(area.querySelectorAll(".division-copy, .front-copy"), (part) => part.getBoundingClientRect())
+      // Without words, the material fills everything.
+      gl.uniform1f(places.start, parts.length ? (Math.max(...parts.map((part) => part.bottom)) - bounds.top) / bounds.height : -1)
       draw(performance.now())
     })
     resize.observe(element)
